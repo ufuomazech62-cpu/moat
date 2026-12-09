@@ -23,7 +23,7 @@ import { publicStatus as integrationStatus, restartTelegram } from './integratio
 
 export const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const SECURE = process.env.SECURE_COOKIES === '1';
-const COOKIE = 'covo_session';
+const COOKIE = 'moat_session';
 
 export function authFromReq(req) {
   const auth = req.headers.authorization || '';
@@ -43,16 +43,16 @@ const r = router;
 
 /* ───────────── auth (public) ───────────── */
 // Desktop app (desktop/main.cjs): the app window signs itself in with a per-launch key.
-const DESKTOP_KEY = process.env.COVO_DESKTOP_KEY || '';
+const DESKTOP_KEY = process.env.MOAT_DESKTOP_KEY || '';
 const isDesktopReq = (req) => !!DESKTOP_KEY && !!authFromReq(req)?.session?.desktop;
 
-r.get('/api/auth/status', (req, res) => send(res, 200, { setup: A.isSetup(), authed: !!authFromReq(req), version: VERSION, appName: getSettings().agent.name || 'Covo', desktop: isDesktopReq(req), hasPassword: A.hasPassword() }), { public: true });
+r.get('/api/auth/status', (req, res) => send(res, 200, { setup: A.isSetup(), authed: !!authFromReq(req), version: VERSION, appName: getSettings().agent.name || 'Moat', desktop: isDesktopReq(req), hasPassword: A.hasPassword() }), { public: true });
 
 r.get('/api/auth/desktop', (req, res) => {
   const key = new URL(req.url, 'http://x').searchParams.get('key') || '';
   const ok = DESKTOP_KEY && key.length === DESKTOP_KEY.length && crypto.timingSafeEqual(Buffer.from(key), Buffer.from(DESKTOP_KEY));
   if (!ok) throw err(403, 'Forbidden');
-  if (!isDesktopReq(req)) setCookie(res, A.createSession('Covo Desktop', { desktop: true }));
+  if (!isDesktopReq(req)) setCookie(res, A.createSession('Moat Desktop', { desktop: true }));
   send(res, 302, null, { Location: '/' });
 }, { public: true });
 
@@ -325,7 +325,7 @@ r.patch('/api/devices/:id', async (req, res, p) => { const b = await readJsonBod
 r.delete('/api/devices/:id', (req, res, p) => { A.revokeDeviceToken(p.id); disconnectDevice(p.id); broadcast('devices', listDevices()); send(res, 200, { ok: true }); });
 // Download the device runner as a single page of instructions + files
 r.get('/device/:file', (req, res, p) => {
-  const allowed = ['covo-device.js', 'tools.js', 'package.json', 'device.config.example.json', 'start-device.bat', 'start-device.sh'];
+  const allowed = ['moat-device.js', 'tools.js', 'package.json', 'device.config.example.json', 'start-device.bat', 'start-device.sh'];
   if (!allowed.includes(p.file)) throw err(404, 'Not found');
   const f = path.join(ROOT, 'device', p.file);
   send(res, 200, fs.readFileSync(f), { 'Content-Type': MIME[path.extname(f)] || 'text/plain; charset=utf-8', 'Content-Disposition': `attachment; filename="${p.file}"` });
@@ -363,7 +363,7 @@ r.post('/api/push/subscribe', async (req, res) => { addPushSub(await readJsonBod
 r.post('/api/push/unsubscribe', async (req, res) => { const b = await readJsonBody(req); removePushSub(b.endpoint); send(res, 200, { ok: true }); });
 r.post('/api/push/test', async (req, res) => {
   const name = (getSettings().profile.name || '').split(' ')[0];
-  await notify({ title: getSettings().agent.name || 'Covo', body: `Morning${name ? ', ' + name : ''}. This is how I'll reach you.`, kind: 'info', urgent: true });
+  await notify({ title: getSettings().agent.name || 'Moat', body: `Morning${name ? ', ' + name : ''}. This is how I'll reach you.`, kind: 'info', urgent: true });
   send(res, 200, { ok: true, subscribers: db.data.pushSubs.length });
 });
 
@@ -374,7 +374,7 @@ r.post('/api/security/password', async (req, res) => {
   const desktop = isDesktopReq(req); // the desktop app window is already trusted on this computer
   if (A.hasPassword() && !desktop && !A.checkPassword(b.current)) throw err(401, 'Current password is wrong');
   A.setPassword(b.next);
-  setCookie(res, desktop ? A.createSession('Covo Desktop', { desktop: true }) : A.createSession(req.headers['user-agent']));
+  setCookie(res, desktop ? A.createSession('Moat Desktop', { desktop: true }) : A.createSession(req.headers['user-agent']));
   send(res, 200, { ok: true });
 });
 r.delete('/api/security/sessions/:id', (req, res, p) => { A.revokeSession(p.id); send(res, 200, { ok: true }); });
@@ -386,12 +386,12 @@ r.delete('/api/security/tokens/:id', (req, res, p) => { A.revokeApiToken(p.id); 
 r.get('/api/export', (req, res) => {
   flush();
   const body = JSON.stringify({ exportedAt: new Date().toISOString(), version: VERSION, settings: getSettings(), db: db.data }, null, 2);
-  send(res, 200, body, { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="covo-backup-${new Date().toISOString().slice(0, 10)}.json"` });
+  send(res, 200, body, { 'Content-Type': 'application/json', 'Content-Disposition': `attachment; filename="moat-backup-${new Date().toISOString().slice(0, 10)}.json"` });
 });
 // The whole thread as a readable Markdown document.
 r.get('/api/export/thread.md', (req, res) => {
   const name = getSettings().profile.name || 'You';
-  const agent = getSettings().agent.name || 'Covo';
+  const agent = getSettings().agent.name || 'Moat';
   const topics = Object.fromEntries(db.data.topics.map((t) => [t.id, t.title]));
   const lines = [`# ${agent} — conversation export`, '', `_Exported ${new Date().toISOString()}_`, ''];
   let topic = null;
@@ -405,12 +405,12 @@ r.get('/api/export/thread.md', (req, res) => {
     else if (f.kind === 'email') lines.push(`> ✉️ Email to ${f.draft.to}: "${f.draft.subject}" (${f.status})`, '', '```', f.draft.body, '```', '');
     else if (f.kind === 'error') lines.push(`> ⚠️ ${f.text}`, '');
   }
-  send(res, 200, lines.join('\n'), { 'Content-Type': 'text/markdown; charset=utf-8', 'Content-Disposition': `attachment; filename="${(agent || 'covo').toLowerCase()}-thread-${new Date().toISOString().slice(0, 10)}.md"` });
+  send(res, 200, lines.join('\n'), { 'Content-Type': 'text/markdown; charset=utf-8', 'Content-Disposition': `attachment; filename="${(agent || 'moat').toLowerCase()}-thread-${new Date().toISOString().slice(0, 10)}.md"` });
 });
 
 r.post('/api/import', async (req, res) => {
   const b = JSON.parse((await readBody(req, 200 * 1024 * 1024)).toString('utf8'));
-  if (!b.db || !b.settings) throw err(400, 'Not a Covo backup file');
+  if (!b.db || !b.settings) throw err(400, 'Not a Moat backup file');
   core.stop();
   replaceDb(b.db);
   replaceSettings(b.settings);

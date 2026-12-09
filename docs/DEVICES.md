@@ -1,8 +1,8 @@
 # الأجهزة — خلي الوكيل يشتغل على كمبيوترك
 
-Covo يقدر يستعمل:
+Moat يقدر يستعمل:
 1. **السيرفر نفسه** (إذا مشغّله على كمبيوترك) — Settings ← Devices ← *Let the agent use this server*.
-2. **أي كمبيوتر تربطه** (Windows / macOS / Linux) عبر الـ**device runner** — حتى لو Covo على VPS.
+2. **أي كمبيوتر تربطه** (Windows / macOS / Linux) عبر الـ**device runner** — حتى لو Moat على VPS.
 
 ## الأدوات المتاحة على الجهاز
 | الأداة | شنو تسوي | فئة الموافقة |
@@ -19,11 +19,11 @@ Covo يقدر يستعمل:
 
 ## الربط خطوة بخطوة
 1. بالتطبيق: Settings ← **Devices** ← اكتب اسم (مثلاً "Office PC") ← **Pair a device**.
-2. يظهر **توكن** (مرة وحدة) + أزرار تنزيل الملفات: `covo-device.js`, `tools.js`, `package.json`, `start-device.bat`, `start-device.sh`. نزّلها بمجلد واحد على الجهاز (أو انسخ مجلد `device/` من المشروع).
+2. يظهر **توكن** (مرة وحدة) + أزرار تنزيل الملفات: `moat-device.js`, `tools.js`, `package.json`, `start-device.bat`, `start-device.sh`. نزّلها بمجلد واحد على الجهاز (أو انسخ مجلد `device/` من المشروع).
 3. نصّب Node.js 20+ على الجهاز.
 4. شغّل الأمر الظاهر، مثل:
    ```powershell
-   npm install; node covo-device.js --server https://covo.example.com --token dev_xxx --name "Office PC"
+   npm install; node moat-device.js --server https://moat.example.com --token dev_xxx --name "Office PC"
    ```
 5. بالتطبيق يصير الجهاز **online** بالأخضر. جرّب بالدردشة: *"Take a screenshot of my PC and tell me what's open"*.
 
@@ -31,7 +31,7 @@ Covo يقدر يستعمل:
 انسخ `device.config.example.json` إلى `device.config.json`:
 ```json
 {
-  "server": "https://covo.example.com",
+  "server": "https://moat.example.com",
   "token": "dev_…",
   "name": "Office PC",
   "workdir": "C:\\Users\\me\\Documents",

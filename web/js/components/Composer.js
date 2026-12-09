@@ -43,8 +43,8 @@ export function Composer({ autoFocus }) {
   // Let other components prefill the composer (e.g. "Ask for changes").
   useEffect(() => {
     const h = (e) => { setText(e.detail || ''); setTimeout(() => ta.current?.focus(), 0); };
-    window.addEventListener('covo:compose', h);
-    return () => window.removeEventListener('covo:compose', h);
+    window.addEventListener('moat:compose', h);
+    return () => window.removeEventListener('moat:compose', h);
   }, []);
 
   const submit = () => {

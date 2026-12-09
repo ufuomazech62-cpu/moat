@@ -4,7 +4,7 @@ labels: [feedback]
 body:
   - type: textarea
     id: idea
-    attributes: { label: Your idea or feedback, description: What would make Covo better for you? }
+    attributes: { label: Your idea or feedback, description: What would make Moat better for you? }
     validations: { required: true }
   - type: textarea
     id: why

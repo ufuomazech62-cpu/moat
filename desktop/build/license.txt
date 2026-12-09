@@ -23,10 +23,10 @@ SOFTWARE.
 
 ----------------------------------------------------------------
 
-Covo is an independent open-source project. It is not affiliated with,
+Moat is an independent open-source project. It is not affiliated with,
 endorsed by or sponsored by Anthropic or any other company. Product names
 are used only to describe compatibility. You bring your own model provider
 and API key; your use of that provider is governed by its own terms.
 
-By installing Covo you agree to TERMS.md and PRIVACY.md (included in the
-app under Settings > About). Covo stores your data only on this computer.
+By installing Moat you agree to TERMS.md and PRIVACY.md (included in the
+app under Settings > About). Moat stores your data only on this computer.

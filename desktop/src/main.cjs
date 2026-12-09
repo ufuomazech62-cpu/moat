@@ -1,4 +1,4 @@
-// Covo desktop app: runs the Covo server on this computer and shows it in its own window.
+// Moat desktop app: runs the Moat server on this computer and shows it in its own window.
 // The agent works directly on this PC (Settings → Devices → "This computer"), with your approvals.
 const { app, BrowserWindow, Tray, Menu, shell, nativeImage, dialog, Notification, ipcMain, clipboard } = require('electron');
 const path = require('node:path');
@@ -8,8 +8,8 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url');
 
-app.setName('Covo');
-if (process.platform === 'win32') app.setAppUserModelId('app.covo.desktop');
+app.setName('Moat');
+if (process.platform === 'win32') app.setAppUserModelId('app.moat.desktop');
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
 
 // Packaged / staged: server sits next to this file. Dev (npm run desktop): repo root.
@@ -38,14 +38,14 @@ async function startServer() {
   const host = prefs.lan ? '0.0.0.0' : '127.0.0.1';
   let port = Number(prefs.port) || 8787;
   for (let i = 0; i < 20 && !(await portFree(port, host)); i++) port++;
-  Object.assign(process.env, { PORT: String(port), HOST: host, DATA_DIR, COVO_DESKTOP_KEY: KEY, COVO_DESKTOP: '1' });
+  Object.assign(process.env, { PORT: String(port), HOST: host, DATA_DIR, MOAT_DESKTOP_KEY: KEY, MOAT_DESKTOP: '1' });
   await import(pathToFileURL(path.join(ROOT, 'server', 'index.js')).href);
   origin = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 100; i++) {
     try { if ((await fetch(origin + '/api/auth/status')).ok) return; } catch {}
     await new Promise((r) => setTimeout(r, 100));
   }
-  throw new Error('The Covo server did not start.');
+  throw new Error('The Moat server did not start.');
 }
 
 const lanAddresses = () => Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => `http://${i.address}:${new URL(origin).port}`);
@@ -55,7 +55,7 @@ function createWindow({ show = true } = {}) {
   const b = prefs.bounds || {};
   win = new BrowserWindow({
     width: b.width || 1280, height: b.height || 840, x: b.x, y: b.y, minWidth: 380, minHeight: 560,
-    show: false, backgroundColor: '#F9F9F6', icon: ICON, title: 'Covo', autoHideMenuBar: true,
+    show: false, backgroundColor: '#F9F9F6', icon: ICON, title: 'Moat', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, spellcheck: true },
   });
   if (b.maximized) win.maximize();
@@ -79,7 +79,7 @@ function createWindow({ show = true } = {}) {
     e.preventDefault();
     win.hide();
     if (!prefs.trayHintShown && Notification.isSupported()) {
-      new Notification({ title: 'Covo is still running', body: 'Your agent keeps working in the background. Find it in the tray.', icon: ICON }).show();
+      new Notification({ title: 'Moat is still running', body: 'Your agent keeps working in the background. Find it in the tray.', icon: ICON }).show();
       prefs.trayHintShown = true; savePrefs();
     }
   });
@@ -92,7 +92,7 @@ function showWindow() {
   win.show();
   win.focus();
 }
-const openSettings = (id) => { showWindow(); win.webContents.send('covo', 'settings', id); };
+const openSettings = (id) => { showWindow(); win.webContents.send('moat', 'settings', id); };
 
 async function hasPassword() {
   try { return !!JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'auth.json'), 'utf8')).passwordHash; } catch { return false; }
@@ -107,7 +107,7 @@ async function toggleLan() {
     if (r.response === 0) openSettings('security');
     return;
   }
-  const r = await dialog.showMessageBox({ type: 'question', buttons: ['Restart Covo', 'Cancel'], defaultId: 0, title: 'Phone access', message: prefs.lan ? 'Turn off access from other devices?' : 'Allow phones and computers on the same Wi‑Fi to open Covo?', detail: prefs.lan ? 'Covo will only be reachable from this computer.' : 'They sign in with your password. Covo restarts to apply this. Your firewall may ask for permission.' });
+  const r = await dialog.showMessageBox({ type: 'question', buttons: ['Restart Moat', 'Cancel'], defaultId: 0, title: 'Phone access', message: prefs.lan ? 'Turn off access from other devices?' : 'Allow phones and computers on the same Wi‑Fi to open Moat?', detail: prefs.lan ? 'Moat will only be reachable from this computer.' : 'They sign in with your password. Moat restarts to apply this. Your firewall may ask for permission.' });
   if (r.response !== 0) return;
   prefs.lan = !prefs.lan; savePrefs();
   quitting = true; app.relaunch(); app.exit(0);
@@ -121,12 +121,12 @@ function setLoginItem(on) {
 function buildTray() {
   if (!tray) {
     tray = new Tray(nativeImage.createFromPath(ICON).resize({ width: process.platform === 'darwin' ? 18 : 16 }));
-    tray.setToolTip('Covo');
+    tray.setToolTip('Moat');
     tray.on('click', showWindow);
   }
   const lan = prefs.lan ? lanAddresses() : [];
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open Covo', click: showWindow },
+    { label: 'Open Moat', click: showWindow },
     { label: 'Settings…', click: () => openSettings('general') },
     { type: 'separator' },
     { label: 'Allow phone access (same Wi‑Fi)', type: 'checkbox', checked: prefs.lan, click: () => { buildTray(); toggleLan(); } },
@@ -137,14 +137,14 @@ function buildTray() {
     { label: 'Open work folder', click: () => shell.openPath(workDir()) },
     { label: 'Open data folder', click: () => shell.openPath(DATA_DIR) },
     { type: 'separator' },
-    { label: 'Quit Covo', click: () => { quitting = true; app.quit(); } },
+    { label: 'Quit Moat', click: () => { quitting = true; app.quit(); } },
   ]));
 }
 
 function buildMenu() {
   const help = [
-    { label: 'Documentation', click: () => shell.openExternal('https://github.com/hmody1m/covo#readme') },
-    { label: 'Report an issue', click: () => shell.openExternal('https://github.com/hmody1m/covo/issues/new/choose') },
+    { label: 'Documentation', click: () => shell.openExternal('https://github.com/ufuomazech62-cpu/moat#readme') },
+    { label: 'Report an issue', click: () => shell.openExternal('https://github.com/ufuomazech62-cpu/moat/issues/new/choose') },
     { type: 'separator' },
     { label: 'Terms, privacy & licenses', click: () => openSettings('about') },
     { label: 'Open data folder', click: () => shell.openPath(DATA_DIR) },
@@ -156,7 +156,7 @@ function buildMenu() {
       { label: 'Allow phone access…', click: toggleLan },
       { type: 'separator' },
       { label: 'Close window', accelerator: 'CmdOrCtrl+W', click: () => win?.close() },
-      { label: 'Quit Covo', accelerator: 'CmdOrCtrl+Q', click: () => { quitting = true; app.quit(); } },
+      { label: 'Quit Moat', accelerator: 'CmdOrCtrl+Q', click: () => { quitting = true; app.quit(); } },
     ] },
     { role: 'editMenu' },
     { label: 'View', submenu: [{ role: 'reload' }, { role: 'toggleDevTools' }, { type: 'separator' }, { role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { type: 'separator' }, { role: 'togglefullscreen' }] },
@@ -166,14 +166,14 @@ function buildMenu() {
 }
 
 // Renderer bridge (desktop/src/preload.cjs).
-ipcMain.handle('covo:sign-in', () => { win?.loadURL(signInUrl()); });
-ipcMain.handle('covo:notify', (_e, { title, body, url } = {}) => {
+ipcMain.handle('moat:sign-in', () => { win?.loadURL(signInUrl()); });
+ipcMain.handle('moat:notify', (_e, { title, body, url } = {}) => {
   if (!Notification.isSupported()) return;
-  const n = new Notification({ title: String(title || 'Covo').slice(0, 120), body: String(body || '').slice(0, 400), icon: ICON });
+  const n = new Notification({ title: String(title || 'Moat').slice(0, 120), body: String(body || '').slice(0, 400), icon: ICON });
   n.on('click', () => { showWindow(); if (url && url.startsWith('/')) win.loadURL(origin + url); });
   n.show();
 });
-ipcMain.handle('covo:info', () => ({ version: app.getVersion(), dataDir: DATA_DIR, lan: prefs.lan, addresses: prefs.lan ? lanAddresses() : [] }));
+ipcMain.handle('moat:info', () => ({ version: app.getVersion(), dataDir: DATA_DIR, lan: prefs.lan, addresses: prefs.lan ? lanAddresses() : [] }));
 
 app.on('second-instance', showWindow);
 app.on('activate', showWindow);
@@ -184,7 +184,7 @@ app.whenReady().then(async () => {
   try {
     await startServer();
   } catch (e) {
-    dialog.showErrorBox('Covo could not start', `${e.stack || e.message}\n\nData folder: ${DATA_DIR}`);
+    dialog.showErrorBox('Moat could not start', `${e.stack || e.message}\n\nData folder: ${DATA_DIR}`);
     app.exit(1);
     return;
   }

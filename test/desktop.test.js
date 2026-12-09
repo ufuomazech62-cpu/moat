@@ -5,7 +5,7 @@ import { startServer } from './helpers.js';
 // Desktop app mode (desktop/src/main.cjs): the app window signs itself in with a per-launch key.
 const KEY = 'test-desktop-key-0123456789';
 let s;
-before(async () => { s = await startServer({ COVO_DESKTOP_KEY: KEY, COVO_DESKTOP: '1' }); });
+before(async () => { s = await startServer({ MOAT_DESKTOP_KEY: KEY, MOAT_DESKTOP: '1' }); });
 after(() => s.stop());
 
 const signIn = (key) => fetch(`${s.url}/api/auth/desktop?key=${encodeURIComponent(key)}`, { redirect: 'manual' });
@@ -62,7 +62,7 @@ test('devices list says "this computer" in the desktop app', async () => {
 });
 
 test('a phone that pretends to be the desktop app gets no desktop rights', async () => {
-  const r = await fetch(`${s.url}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'Covo Desktop' }, body: JSON.stringify({ password: 'phone-pass-1' }) });
+  const r = await fetch(`${s.url}/api/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'Moat Desktop' }, body: JSON.stringify({ password: 'phone-pass-1' }) });
   assert.equal(r.status, 200);
   const c = r.headers.get('set-cookie').split(';')[0];
   const st = await (await fetch(`${s.url}/api/auth/status`, { headers: { Cookie: c } })).json();

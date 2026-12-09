@@ -82,7 +82,7 @@ async function start(cfg) {
   try {
     const client = cfg.url ? httpClient(cfg) : stdioClient(cfg);
     entry.client = client;
-    await client.request('initialize', { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'covo', version: '1.0.0' } });
+    await client.request('initialize', { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'moat', version: '1.0.0' } });
     client.notify('notifications/initialized', {});
     const res = await client.request('tools/list', {});
     entry.tools = (res?.tools || []).map((t) => ({ name: t.name, description: t.description || '', inputSchema: t.inputSchema || { type: 'object', properties: {} } }));

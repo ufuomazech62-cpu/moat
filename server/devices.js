@@ -5,7 +5,7 @@ import { listDeviceTokens } from './auth.js';
 import { getSettings } from './config.js';
 import { execDeviceTool, systemInfo } from '../device/tools.js';
 
-// Live connections from device runners (device/covo-device.js).
+// Live connections from device runners (device/moat-device.js).
 const live = new Map(); // deviceId -> { ws, info, tools, workdir, connectedAt, lastSeen, pending: Map }
 
 export function attachDevice(dev, ws) {
@@ -43,7 +43,7 @@ export function disconnectDevice(did) {
 }
 
 // In the desktop app the "server" is the user's own computer.
-const DESKTOP = process.env.COVO_DESKTOP === '1';
+const DESKTOP = process.env.MOAT_DESKTOP === '1';
 const HERE = DESKTOP ? 'this computer' : 'this server';
 
 export function listDevices() {

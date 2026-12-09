@@ -4,7 +4,7 @@
  Browser / PWA (mobile + desktop)                Your PCs
  ┌──────────────────────────────┐               ┌──────────────────┐
  │ web/  Preact+htm (no build)  │               │ device runner    │
- │ store ← WS events            │               │ (covo-device.js) │
+ │ store ← WS events            │               │ (moat-device.js) │
  └──────┬───────────────┬───────┘               └────────┬─────────┘
    REST │          WS /ws│                       WS /device│
  ┌──────▼───────────────▼──────────────────────────────────▼───────┐
@@ -26,7 +26,7 @@
 | تطبيق سطح المكتب | `desktop/src/main.cjs` (Electron) يستورد `server/index.js` داخل نفس العملية، على `127.0.0.1`، والنافذة تدخل بمفتاح عشوائي لكل تشغيل (`/api/auth/desktop`) |
 | نسخة المتصفح | `standalone/entry.js` + shims (fs→IndexedDB، crypto، path…) تبنى بـesbuild إلى `dist/web/js/local/` وتشتغل داخل الصفحة؛ `web/js/standalone.js` يوصل الواجهة بها بدل HTTP/WS |
 | تطبيق أندرويد | Capacitor يغلّف `dist/web` (`mobile/`) + جسر صغير `MainActivity.java` (حفظ الملفات، فتح الروابط) |
-| Device runner | `device/covo-device.js` يتصل بالسيرفر وينفذ الأدوات |
+| Device runner | `device/moat-device.js` يتصل بالسيرفر وينفذ الأدوات |
 
 التفاصيل والبناء: [EDITIONS.md](EDITIONS.md).
 

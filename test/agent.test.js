@@ -18,7 +18,7 @@ function plan(body) {
   }
   if (/APPROVED/.test(txt)) return [{ text: 'Ran it. Exit code 0.' }];
   if (/dashboard/i.test(txt)) return [{ progress: 'On it.' }, { tool: 'set_topic', input: { title: 'Daily dashboard' } }, { tool: 'create_artifact', input: { title: 'Daily', kind: 'dashboard', content: '<h1>ok</h1>' } }];
-  if (/run/i.test(txt)) return [{ tool: 'run_command', input: { command: 'echo covo-ok' } }];
+  if (/run/i.test(txt)) return [{ tool: 'run_command', input: { command: 'echo moat-ok' } }];
   return [{ text: 'Hello from the mock.' }];
 }
 
@@ -54,7 +54,7 @@ before(async () => {
       const method = req.url.split('/').pop();
       const body = b ? JSON.parse(b) : {};
       const ok = (result) => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: true, result })); };
-      if (method === 'getMe') return ok({ username: 'covo_test_bot' });
+      if (method === 'getMe') return ok({ username: 'moat_test_bot' });
       if (method === 'getUpdates') { await new Promise((r) => setTimeout(r, 200)); return ok(tgQueue.splice(0)); }
       if (method === 'sendMessage') { tgSent.push(body); return ok({ message_id: tgSent.length }); }
       return ok(true);
@@ -104,7 +104,7 @@ test('approval gate: command waits for approval, runs after Approve, agent conti
   await s.req('POST', `/api/approvals/${ap.id}`, { decision: 'approve' });
   await waitFor(async () => (await feed()).some((f) => f.text === 'Ran it. Exit code 0.'));
   const done = (await s.req('GET', '/api/bootstrap')).body.approvals.find((a) => a.id === ap.id);
-  assert.match(done.result, /covo-ok/);
+  assert.match(done.result, /moat-ok/);
 });
 
 test('telegram: pairing, inbound message, outbound reply', async () => {

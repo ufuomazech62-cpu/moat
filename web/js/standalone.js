@@ -1,10 +1,10 @@
 // Transport for the standalone browser edition: requests go straight to the
-// Covo server core running inside this page (js/local/covo-local.js, built by
+// Moat server core running inside this page (js/local/moat-local.js, built by
 // scripts/build-web.mjs), and live events come from its in-page event bus.
-const SETUP_KEY = 'covo:setup';
+const SETUP_KEY = 'moat:setup';
 
 export async function localTransport() {
-  const mod = await import('./local/covo-local.js');
+  const mod = await import('./local/moat-local.js');
   const srv = await mod.boot();
   const B = globalThis.Buffer;
 
@@ -84,8 +84,8 @@ export async function localTransport() {
   };
 }
 
-// Android app / browser: optionally open a Covo server instead of the local edition.
-export const SERVER_KEY = 'covo:serverUrl';
+// Android app / browser: optionally open a Moat server instead of the local edition.
+export const SERVER_KEY = 'moat:serverUrl';
 export async function maybeOpenServer() {
   const q = new URLSearchParams(location.search);
   if (q.get('disconnect')) { localStorage.removeItem(SERVER_KEY); history.replaceState(null, '', location.pathname); return false; }
@@ -96,7 +96,7 @@ export async function maybeOpenServer() {
     location.replace(saved);
     return true;
   } catch {
-    sessionStorage.setItem('covo:serverUnreachable', saved);
+    sessionStorage.setItem('moat:serverUnreachable', saved);
     return false;
   }
 }

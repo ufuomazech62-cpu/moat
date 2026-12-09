@@ -1,8 +1,8 @@
 {
-  "name": "covo-desktop",
+  "name": "moat-desktop",
   "private": true,
   "version": "1.0.0",
-  "description": "Covo desktop app (Windows, macOS, Linux)",
+  "description": "Moat desktop app (Windows, macOS, Linux)",
   "license": "MIT",
   "scripts": {
     "stage": "node scripts/stage.mjs",
@@ -18,8 +18,8 @@
     "resedit": "2.0.3"
   },
   "build": {
-    "appId": "app.covo.desktop",
-    "productName": "Covo",
+    "appId": "app.moat.desktop",
+    "productName": "Moat",
     "copyright": "MIT License — Ethos",
     "directories": {
       "app": "app",
@@ -29,7 +29,7 @@
     "asar": false,
     "npmRebuild": false,
     "afterPack": "scripts/after-pack.cjs",
-    "artifactName": "Covo-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Moat-${version}-${os}-${arch}.${ext}",
     "win": {
       "icon": "build/icon.ico",
       "signAndEditExecutable": false,
@@ -44,13 +44,13 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Covo",
+      "shortcutName": "Moat",
       "license": "build/license.txt",
-      "artifactName": "Covo-Setup-${version}-${arch}.${ext}",
+      "artifactName": "Moat-Setup-${version}-${arch}.${ext}",
       "deleteAppDataOnUninstall": false
     },
     "portable": {
-      "artifactName": "Covo-Portable-${version}-${arch}.${ext}"
+      "artifactName": "Moat-Portable-${version}-${arch}.${ext}"
     },
     "linux": {
       "icon": "build/icon.png",
@@ -72,7 +72,7 @@
     },
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/hmody1m/covo/releases/latest/download"
+      "url": "https://github.com/ufuomazech62-cpu/moat/releases/latest/download"
     }
   },
   "author": "Ethos"

@@ -279,7 +279,7 @@ function afterRoutine(r, result) {
   if (/brief/i.test(r.title)) {
     const inProgress = db.data.tasks.filter((t) => ['running', 'queued'].includes(t.status)).length + db.data.topics.filter((t) => t.status === 'in_progress').length;
     const needs = db.data.approvals.filter((a) => a.status === 'pending').length + db.data.tasks.filter((t) => t.status === 'needs_you').length;
-    notify({ title: getSettings().agent.name || 'Covo', body: `Morning${name ? ', ' + name.split(' ')[0] : ''}. ${inProgress} things in progress and ${needs} that need you.`, kind: 'brief', url: '/' });
+    notify({ title: getSettings().agent.name || 'Moat', body: `Morning${name ? ', ' + name.split(' ')[0] : ''}. ${inProgress} things in progress and ${needs} that need you.`, kind: 'brief', url: '/' });
   } else {
     const first = (result.posted[0] || '').split('\n\n')[0];
     if (first) notify({ title: r.title, body: first.slice(0, 180), kind: 'task' });

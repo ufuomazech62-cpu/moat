@@ -11,10 +11,10 @@ export const freePort = () => new Promise((resolve) => {
   const s = net.createServer().listen(0, () => { const p = s.address().port; s.close(() => resolve(p)); });
 });
 
-// Start a Covo server in a temp data dir. Returns { url, req, stop, dataDir }.
+// Start a Moat server in a temp data dir. Returns { url, req, stop, dataDir }.
 export async function startServer(env = {}) {
   const port = await freePort();
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'covo-test-'));
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'moat-test-'));
   const child = spawn(process.execPath, ['server/index.js'], { cwd: ROOT, env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', DATA_DIR: dataDir, ANTHROPIC_API_KEY: '', ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   child.stdout.on('data', (d) => (log += d));

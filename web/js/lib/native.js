@@ -1,5 +1,5 @@
-// Native app helpers. Android app (mobile/): window.CovoAndroid bridge from MainActivity.java.
-const android = () => (window.CovoAndroid && window.CovoAndroidKey ? window.CovoAndroid : null);
+// Native app helpers. Android app (mobile/): window.MoatAndroid bridge from MainActivity.java.
+const android = () => (window.MoatAndroid && window.MoatAndroidKey ? window.MoatAndroid : null);
 
 // Save a file the user asked for. A WebView can't download blob: URLs, so the Android app saves natively.
 export async function saveBlob(blob, name) {
@@ -11,7 +11,7 @@ export async function saveBlob(blob, name) {
       r.onerror = reject;
       r.readAsDataURL(blob);
     });
-    return A.saveFile(window.CovoAndroidKey, name, blob.type || 'application/octet-stream', b64);
+    return A.saveFile(window.MoatAndroidKey, name, blob.type || 'application/octet-stream', b64);
   }
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
   document.body.appendChild(a);
@@ -20,13 +20,13 @@ export async function saveBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30_000);
 }
 
-// Android app: links to other sites open in the browser (or mail app), not inside Covo.
+// Android app: links to other sites open in the browser (or mail app), not inside Moat.
 export function installNativeLinks() {
-  if (!window.CovoAndroid) return;
+  if (!window.MoatAndroid) return;
   const external = (href) => {
     try { const u = new URL(href, location.href); return /^(https?|mailto|tel):$/.test(u.protocol) && u.origin !== location.origin; } catch { return false; }
   };
-  const open = (href) => android()?.openExternal(window.CovoAndroidKey, new URL(href, location.href).href);
+  const open = (href) => android()?.openExternal(window.MoatAndroidKey, new URL(href, location.href).href);
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href]');
     if (a && external(a.href)) { e.preventDefault(); open(a.href); }

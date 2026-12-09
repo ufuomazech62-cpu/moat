@@ -2,7 +2,7 @@
 // Fictional company: "Lumen Home", an online lighting & home-goods brand with showrooms.
 // All names, numbers and companies are made up.
 
-// Self-hosted fonts (served by Covo with CORS); falls back to system fonts if unavailable.
+// Self-hosted fonts (served by Moat with CORS); falls back to system fonts if unavailable.
 const FONT = `<link rel="stylesheet" href="/fonts/fonts.css">`;
 
 const BASE_CSS = `

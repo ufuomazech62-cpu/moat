@@ -1,12 +1,12 @@
 {
-  "name": "covo-device",
+  "name": "moat-device",
   "version": "1.0.0",
-  "description": "Runner that lets your Covo agent use this computer (with your approval).",
+  "description": "Runner that lets your Moat agent use this computer (with your approval).",
   "type": "module",
-  "main": "covo-device.js",
+  "main": "moat-device.js",
   "license": "MIT",
   "scripts": {
-    "start": "node covo-device.js"
+    "start": "node moat-device.js"
   },
   "dependencies": {
     "ws": "^8.18.0"

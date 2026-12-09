@@ -93,7 +93,7 @@ export function Sheet({ title, onClose, children, full, left, right, wide, small
 
 export function Toasts() {
   const toasts = useStore((s) => s.ui.toasts);
-  const name = useStore((s) => s.settings?.agent?.name || 'Covo');
+  const name = useStore((s) => s.settings?.agent?.name || 'Moat');
   if (!toasts.length) return null;
   return html`<div class="toasts" aria-live="polite">${toasts.map((x) => html`
     <div class="toast" key=${x.id} onClick=${() => { setUI((u) => ({ toasts: u.toasts.filter((y) => y.id !== x.id) })); x.onClick?.(); }}>

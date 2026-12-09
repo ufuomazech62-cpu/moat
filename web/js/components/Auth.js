@@ -9,7 +9,7 @@ import { THEMES } from './settings/sections.js';
 import { applyAppearance } from '../theme.js';
 import { openLegal } from './Legal.js';
 
-const LegalNote = ({ action = 'continuing' }) => html`<p class="legal-note">By ${action} you agree to the <a onClick=${() => openLegal('TERMS.md')}>Terms of Use</a> and <a onClick=${() => openLegal('PRIVACY.md')}>Privacy notice</a>.<br />Covo is an independent open-source project, not affiliated with Anthropic.</p>`;
+const LegalNote = ({ action = 'continuing' }) => html`<p class="legal-note">By ${action} you agree to the <a onClick=${() => openLegal('TERMS.md')}>Terms of Use</a> and <a onClick=${() => openLegal('PRIVACY.md')}>Privacy notice</a>.<br />Moat is an independent open-source project, not affiliated with Anthropic.</p>`;
 
 export function Login({ appName }) {
   const [pw, setPw] = useState('');
@@ -24,7 +24,7 @@ export function Login({ appName }) {
   };
   return html`<div class="auth"><form class="auth-card" onSubmit=${submit}>
     <${Orb} state="idle" />
-    <h1>${appName || 'Covo'}</h1>
+    <h1>${appName || 'Moat'}</h1>
     <p class="lead">Welcome back.</p>
     <input class="input" type="password" autofocus placeholder=${t('Password')} value=${pw} onInput=${(e) => setPw(e.target.value)} autocomplete="current-password" aria-label=${t('Password')} />
     ${err && html`<div class="err">${err}</div>`}
@@ -57,14 +57,14 @@ export function Setup() {
 
   if (step === 0) return card(html`
     <${Orb} state="idle" />
-    <h1>Meet Covo.</h1>
+    <h1>Meet Moat.</h1>
     <p class="lead">An autonomous agent that runs things end to end — briefs you every morning, works in the background, and asks you only when it matters.</p>
     <div class="row" style="justify-content:center"><${Seg} value=${f.language} onChange=${(v) => { setLang(v); document.documentElement.dir = v === 'ar' ? 'rtl' : 'ltr'; up({ language: v }); }} options=${[{ id: 'en', label: 'English' }, { id: 'ar', label: 'العربية' }]} /></div>
     <button class="btn primary block" onClick=${() => setStep(1)}>${t('Get started')}</button>
     <${LegalNote} />`);
 
   if (step === 1) {
-    const local = !!window.COVO_STANDALONE || !!window.covoDesktop;
+    const local = !!window.MOAT_STANDALONE || !!window.moatDesktop;
     const ok = f.name.trim() && (local || (f.password.length >= 6 && f.password === f.confirm));
     return card(html`
       <h1 style="font-size:var(--fs-2xl)">Who's this for?</h1>
@@ -82,7 +82,7 @@ export function Setup() {
     <button class=${cx('choice', f.brain === 'claude' && 'on')} onClick=${() => up({ brain: 'claude' })}><${Icon} name="sparkle" /><div><b>Claude (recommended)</b><small>Best for autonomous, multi-step work. Needs an Anthropic API key.</small></div></button>
     ${f.brain === 'claude' && html`<input class="input" type="password" placeholder="sk-ant-… (optional now)" value=${f.apiKey} onInput=${(e) => up({ apiKey: e.target.value })} autocomplete="off" />
       <div class="hint">Get a key at console.anthropic.com → API keys. It's stored only on your server.</div>`}
-    <button class=${cx('choice', f.brain === 'local' && 'on')} onClick=${() => up({ brain: 'local' })}><${Icon} name="cpu" /><div><b>Local or other model</b><small>Ollama, LM Studio, OpenRouter… any OpenAI-compatible endpoint${window.COVO_STANDALONE ? ' that allows browser access (CORS)' : ''}.</small></div></button>
+    <button class=${cx('choice', f.brain === 'local' && 'on')} onClick=${() => up({ brain: 'local' })}><${Icon} name="cpu" /><div><b>Local or other model</b><small>Ollama, LM Studio, OpenRouter… any OpenAI-compatible endpoint${window.MOAT_STANDALONE ? ' that allows browser access (CORS)' : ''}.</small></div></button>
     ${f.brain === 'local' && html`<input class="input" placeholder="Base URL" value=${f.baseURL} onInput=${(e) => up({ baseURL: e.target.value })} /><input class="input" placeholder="Model" value=${f.model} onInput=${(e) => up({ model: e.target.value })} />`}
     <button class=${cx('choice', f.brain === 'demo' && 'on')} onClick=${() => up({ brain: 'demo' })}><${Icon} name="play" /><div><b>Try the demo first</b><small>Plays a sample story so you can explore the UI.</small></div></button>
     <div class="row"><button class="btn ghost" onClick=${() => setStep(1)}>${t('Back')}</button><button class="btn primary grow" onClick=${() => setStep(3)}>${t('Continue')}</button></div>`);
@@ -106,5 +106,5 @@ export function Setup() {
       <div class="row" style="align-items:flex-start"><${Icon} name="make" /><span><b style="color:var(--ink)">Make</b> holds the pages, decks and docs it builds.</span></div>
       <div class="row" style="align-items:flex-start"><${Icon} name="cpu" /><span>Pair your PC in <b style="color:var(--ink)">Settings → Devices</b> so it can work on your computer.</span></div>
     </div>
-    <button class="btn primary block" onClick=${() => api.refresh().then(() => set({ boot: 'ready' }))}>Open Covo</button>`);
+    <button class="btn primary block" onClick=${() => api.refresh().then(() => set({ boot: 'ready' }))}>Open Moat</button>`);
 }

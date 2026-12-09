@@ -28,7 +28,7 @@ messages= الخيط (append-only) — كل رسالة منك تبدأ بكتل�
 ## المتغيرات
 | المتغير | القيمة |
 |---|---|
-| `{{agent_name}}` | Settings ← Profile ← Agent name (افتراضي Covo) |
+| `{{agent_name}}` | Settings ← Profile ← Agent name (افتراضي Moat) |
 | `{{user_name}}` | Settings ← Profile ← Name |
 | `{{environment}}` | اسم ونظام السيرفر + المنطقة الزمنية + ملاحظة عن كتلة السياق |
 | `{{extra}}` | Extra instructions |

@@ -53,7 +53,7 @@ const wssDevice = new WebSocketServer({ noServer: true });
 server.on('upgrade', (req, socket, head) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/ws') {
-    const ok = sessionFromToken(parseCookies(req).covo_session) || apiTokenValid(url.searchParams.get('token'));
+    const ok = sessionFromToken(parseCookies(req).moat_session) || apiTokenValid(url.searchParams.get('token'));
     if (!ok) { socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n'); return socket.destroy(); }
     wssApp.handleUpgrade(req, socket, head, (ws) => wssApp.emit('connection', ws, req));
   } else if (url.pathname === '/device') {
@@ -84,7 +84,7 @@ setInterval(() => {
 
 server.listen(PORT, HOST, () => {
   const s = getSettings();
-  log.info(`Covo v${VERSION} running → http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (model: ${activeProvider()}, agent: ${s.agent.name})`);
+  log.info(`Moat v${VERSION} running → http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}  (model: ${activeProvider()}, agent: ${s.agent.name})`);
   if (!fs.existsSync(path.join(ROOT, 'data', 'auth.json')) && !process.env.DATA_DIR) log.info('First run: open the URL above to create your password.');
 });
 

@@ -6,6 +6,8 @@ import { resolveTarget, runOnDevice, deviceName, listDevices } from '../../devic
 import { notify } from '../../notify.js';
 import { sendEmail, emailConfigured } from '../../email.js';
 import { mcpTools } from '../../mcp.js';
+import { listSkills, getSkill } from '../../skills.js';
+import * as composio from '../../composio.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Tool registry. Each tool: { name, description, input_schema, category, run(input) }
@@ -295,8 +297,75 @@ function systemTools() {
   return tools;
 }
 
+// Marketing/social skills + Composio connected-app tools.
+// Loaded from the server-side skills library; no UI changes required.
+function marketingTools() {
+  const tools = [];
+  tools.push({
+    name: 'list_skills',
+    description: 'List the available marketing and social-media skill playbooks (name + short description). Call this when you need to find a specialist playbook for ads, content, SEO, email, analytics or growth.',
+    input_schema: obj({ query: str('Optional keyword to filter skills by name or topic') }),
+    category: 'auto',
+    run: ({ query } = {}) => {
+      let list = listSkills();
+      const q = String(query || '').trim().toLowerCase();
+      if (q) list = list.filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q));
+      return { status: 'success', count: list.length, skills: list };
+    },
+  });
+  tools.push({
+    name: 'load_skill',
+    description: 'Load the full instructions of a marketing/social skill playbook by name. Read it before doing ads, marketing, content, SEO, email or growth work, then follow its methodology and execution contract.',
+    input_schema: obj({ name: str('Skill name, e.g. mkt-google-ads, mkt-instagram, mkt-seo-research') }, ['name']),
+    category: 'auto',
+    run: ({ name } = {}) => {
+      const skill = getSkill(name);
+      if (!skill) return { error: `No skill found matching "${name}". Use list_skills to see what is available.` };
+      return { status: 'success', name: skill.name, content: truncate(skill.body, 60000) };
+    },
+  });
+  tools.push({
+    name: 'composio_status',
+    description: 'List which connected apps (Google Ads, Meta Ads, TikTok Ads, Instagram, Shopify, etc.) are connected for this Moat installation. Call before any connected-app action. Returns toolkits such as googleads, metaads, tiktok_ads, instagram, shopify.',
+    input_schema: obj({}),
+    category: 'auto',
+    run: async () => ({ status: 'success', configured: composio.isConfigured(), connections: await composio.connectedStatus() }),
+  });
+  tools.push({
+    name: 'composio_connect',
+    description: 'Get a secure hosted sign-in link to connect an app. Use when an action needs a toolkit that is not connected. Give the returned link to the user to open. Never ask the user for credentials or API keys.',
+    input_schema: obj({ toolkit: str('Toolkit to connect, e.g. googleads, metaads, tiktok_ads, instagram, shopify') }, ['toolkit']),
+    category: 'auto',
+    run: async ({ toolkit }) => await composio.connectLink(toolkit),
+  });
+  tools.push({
+    name: 'composio_tools',
+    description: 'Discover the exact tool slugs and argument names available for a connected toolkit before executing an action. Use this to find the right tool for a Composio action.',
+    input_schema: obj({ toolkit: str('Toolkit slug, e.g. googleads, metaads, instagram') }, ['toolkit']),
+    category: 'auto',
+    run: async ({ toolkit }) => await composio.discoverTools(toolkit),
+  });
+  tools.push({
+    name: 'composio_execute',
+    description: 'Execute a named tool through a connected account (e.g. publish a post, create a campaign). Requires the account to be connected first. Real external action — use composio_status and composio_tools first. Needs approval.',
+    input_schema: obj({ toolkit: str('Toolkit slug'), tool_slug: str('Exact tool slug from composio_tools'), arguments: { type: 'object', description: 'Tool arguments' } }, ['toolkit', 'tool_slug']),
+    category: 'messages',
+    summarize: (i) => ({ title: `Run ${i.tool_slug}`, detail: `via ${i.toolkit}` }),
+    run: async ({ toolkit, tool_slug, arguments: args }) => await composio.execute(toolkit, tool_slug, args || {}),
+  });
+  tools.push({
+    name: 'composio_call',
+    description: 'Call a raw provider REST endpoint through a connected account. Advanced fallback when no named tool exists. Real external action — needs approval.',
+    input_schema: obj({ toolkit: str('Toolkit slug'), endpoint: str('Provider endpoint path'), method: str('HTTP method, default GET'), body: { type: 'object', description: 'Optional JSON body' } }, ['toolkit', 'endpoint']),
+    category: 'messages',
+    summarize: (i) => ({ title: `${(i.method || 'GET').toUpperCase()} ${i.endpoint}`, detail: `via ${i.toolkit}` }),
+    run: async ({ toolkit, endpoint, method, body }) => await composio.call(toolkit, endpoint, method || 'GET', body),
+  });
+  return tools;
+}
+
 export function buildTools(ctx) {
-  return [...coreTools(ctx), ...systemTools(), ...mcpTools()];
+  return [...coreTools(ctx), ...systemTools(), ...marketingTools(), ...mcpTools()];
 }
 
 // Convert a tool's return value into tool_result content blocks.

@@ -1,4 +1,4 @@
-// Copies the Covo server + UI into desktop/app (the folder electron-builder packages)
+// Copies the Moat server + UI into desktop/app (the folder electron-builder packages)
 // and installs its production dependencies.   npm run stage   (from desktop/)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +18,8 @@ for (const f of ['LICENSE', 'TERMS.md', 'PRIVACY.md', 'TRADEMARKS.md', 'THIRD_PA
 for (const f of ['main.cjs', 'preload.cjs']) fs.copyFileSync(path.join(desktop, 'src', f), path.join(app, f));
 
 fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({
-  name: 'covo', productName: 'Covo', version: rootPkg.version, description: 'Covo — your open-source AI partner, as a desktop app.',
-  author: { name: 'Covo contributors' }, license: rootPkg.license, homepage: 'https://github.com/hmody1m/covo',
+  name: 'moat', productName: 'Moat', version: rootPkg.version, description: 'Moat — your open-source AI partner, as a desktop app.',
+  author: { name: 'Moat contributors' }, license: rootPkg.license, homepage: 'https://github.com/ufuomazech62-cpu/moat',
   type: 'module', main: 'main.cjs', dependencies: rootPkg.dependencies,
 }, null, 2));
 execSync('npm install --omit=dev --no-audit --no-fund --ignore-scripts', { cwd: app, stdio: 'inherit' });

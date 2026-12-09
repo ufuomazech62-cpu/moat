@@ -5,4 +5,4 @@ export const os = {
   totalmem: () => (navigator.deviceMemory || 4) * 1e9, freemem: () => 0, uptime: () => performance.now() / 1000,
   release: () => '', arch: () => '', EOL: '\n',
 };
-export const notAvailable = () => { throw new Error('Not available in the browser edition — run Covo as a server or desktop app for this.'); };
+export const notAvailable = () => { throw new Error('Not available in the browser edition — run Moat as a server or desktop app for this.'); };

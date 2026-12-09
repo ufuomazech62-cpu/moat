@@ -112,11 +112,11 @@ function handleEvent({ type, data }) {
       const visible = document.visibilityState === 'visible';
       if (visible && data.kind !== 'info') toast({ title: data.title, body: data.body, url: data.url });
       // Desktop app: native notification when the window is hidden, minimized or in the background.
-      if (window.covoDesktop && (!visible || !document.hasFocus())) { window.covoDesktop.notify({ title: data.title || 'Covo', body: data.body || '', url: data.url || '' }); break; }
+      if (window.moatDesktop && (!visible || !document.hasFocus())) { window.moatDesktop.notify({ title: data.title || 'Moat', body: data.body || '', url: data.url || '' }); break; }
       // Browser edition has no push server: show a local system notification while the app is in the background.
       if (!visible && transport?.local && 'Notification' in window && Notification.permission === 'granted') {
         const opts = { body: data.body || '', icon: './icons/icon-192.png', tag: data.kind };
-        navigator.serviceWorker?.getRegistration().then((r) => (r ? r.showNotification(data.title || 'Covo', opts) : new Notification(data.title || 'Covo', opts))).catch(() => {});
+        navigator.serviceWorker?.getRegistration().then((r) => (r ? r.showNotification(data.title || 'Moat', opts) : new Notification(data.title || 'Moat', opts))).catch(() => {});
       }
       break;
     }

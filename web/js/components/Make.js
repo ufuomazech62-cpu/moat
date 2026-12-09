@@ -25,7 +25,7 @@ const TEMPLATES = [
 
 export function compose(text) {
   setUI({ tab: 'chat', viewer: null });
-  setTimeout(() => window.dispatchEvent(new CustomEvent('covo:compose', { detail: text })), 60);
+  setTimeout(() => window.dispatchEvent(new CustomEvent('moat:compose', { detail: text })), 60);
 }
 
 export function MakeView() {

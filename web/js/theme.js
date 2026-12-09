@@ -26,7 +26,7 @@ export function applyAppearance(a = {}, profile) {
     el.lang = profile.language || 'en';
     el.dir = profile.language === 'ar' ? 'rtl' : 'ltr';
   }
-  try { localStorage.setItem('covo:appearance', JSON.stringify({ theme: current.theme, lang: profile?.language })); } catch {}
+  try { localStorage.setItem('moat:appearance', JSON.stringify({ theme: current.theme, lang: profile?.language })); } catch {}
   requestAnimationFrame(() => {
     const bg = getComputedStyle(document.body).backgroundColor;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);

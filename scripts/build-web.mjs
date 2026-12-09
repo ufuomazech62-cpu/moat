@@ -26,12 +26,12 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'web'), out, { recursive: true });
 
 await esbuild.build({
-  entryPoints: { 'covo-local': path.join(root, 'standalone/entry.js') },
+  entryPoints: { 'moat-local': path.join(root, 'standalone/entry.js') },
   outdir: path.join(out, 'js/local'),
   bundle: true, format: 'esm', splitting: true, platform: 'browser', target: ['es2022'],
   chunkNames: 'chunks/[name]-[hash]', minify: true, legalComments: 'linked',
   inject: [shim('globals.js')],
-  define: { 'import.meta.url': '"file:///app/server/util.js"', __COVO_VERSION__: JSON.stringify(pkg.version) },
+  define: { 'import.meta.url': '"file:///app/server/util.js"', __MOAT_VERSION__: JSON.stringify(pkg.version) },
   plugins: [nodeShims],
   logLevel: 'warning',
 });
@@ -39,7 +39,7 @@ await esbuild.build({
 // Relative URLs so it works from any sub-path (GitHub Pages) or file-based WebViews.
 let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
 html = html.replace(/(href|src)="\/(?!\/)/g, '$1="./').replace("from '/js/main.js'", "from './js/main.js'");
-html = html.replace('<script type="module">', '<script>window.COVO_STANDALONE = true;</script>\n  <script type="module">');
+html = html.replace('<script type="module">', '<script>window.MOAT_STANDALONE = true;</script>\n  <script type="module">');
 fs.writeFileSync(path.join(out, 'index.html'), html);
 
 fs.mkdirSync(path.join(out, 'legal'), { recursive: true });

@@ -1,6 +1,6 @@
 // Computer-control tools. Shared by:
 //   • the server (when "Allow the agent to use this server" is on), and
-//   • device/covo-device.js, the runner you start on any PC you want the agent to control.
+//   • device/moat-device.js, the runner you start on any PC you want the agent to control.
 // Pure Node.js, no dependencies, works on Windows / macOS / Linux.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -107,7 +107,7 @@ export async function openTarget({ target }) {
 }
 
 export async function screenshot(_input, opts = {}) {
-  const file = path.join(os.tmpdir(), `covo-shot-${Date.now()}.png`);
+  const file = path.join(os.tmpdir(), `moat-shot-${Date.now()}.png`);
   let cmd;
   if (IS_WIN) {
     cmd = `Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height; $g=[System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Left,$b.Top,0,0,$bmp.Size); $bmp.Save('${file}',[System.Drawing.Imaging.ImageFormat]::Png)`;
@@ -125,7 +125,7 @@ export async function screenshot(_input, opts = {}) {
 
 export async function notifyDesktop({ title, body }) {
   let cmd;
-  const t = String(title || 'Covo').replace(/["'`$]/g, ''), b = String(body || '').replace(/["'`$]/g, '');
+  const t = String(title || 'Moat').replace(/["'`$]/g, ''), b = String(body || '').replace(/["'`$]/g, '');
   if (IS_WIN) cmd = `Add-Type -AssemblyName System.Windows.Forms; $n=New-Object System.Windows.Forms.NotifyIcon; $n.Icon=[System.Drawing.SystemIcons]::Information; $n.Visible=$true; $n.ShowBalloonTip(8000,'${t}','${b}',[System.Windows.Forms.ToolTipIcon]::Info); Start-Sleep 9; $n.Dispose()`;
   else if (process.platform === 'darwin') cmd = `osascript -e 'display notification "${b}" with title "${t}"'`;
   else cmd = `notify-send "${t}" "${b}" || true`;

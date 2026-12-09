@@ -1,5 +1,5 @@
-// Covo service worker: offline app shell + Web Push (lock-screen notifications).
-const CACHE = 'covo-shell-v2';
+// Moat service worker: offline app shell + Web Push (lock-screen notifications).
+const CACHE = 'moat-shell-v2';
 // Paths are relative to the service worker, so the app also works from a sub-path (GitHub Pages).
 const BASE = new URL('./', self.location).pathname;
 const SHELL = ['', 'css/tokens.css', 'css/app.css', 'vendor/preact-htm.js', 'icons/icon.svg', 'manifest.webmanifest', 'fonts/fonts.css'].map((p) => BASE + p);
@@ -28,8 +28,8 @@ self.addEventListener('fetch', (e) => {
 
 self.addEventListener('push', (e) => {
   let d = {};
-  try { d = e.data.json(); } catch { d = { title: 'Covo', body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || d.app || 'Covo', {
+  try { d = e.data.json(); } catch { d = { title: 'Moat', body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || d.app || 'Moat', {
     body: d.body || '',
     tag: d.tag || undefined,
     renotify: true,

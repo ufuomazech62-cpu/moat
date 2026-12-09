@@ -13,7 +13,7 @@ if (!vapid) {
   vapid = webpush.generateVAPIDKeys();
   writeJsonAtomic(VAPID_FILE, vapid);
 }
-webpush.setVapidDetails('mailto:owner@covo.local', vapid.publicKey, vapid.privateKey);
+webpush.setVapidDetails('mailto:owner@moat.local', vapid.publicKey, vapid.privateKey);
 
 export const vapidPublicKey = () => vapid.publicKey;
 
@@ -44,7 +44,7 @@ export async function notify({ title, body, url = '/', tag, kind = 'info', urgen
   if (kind === 'task' && !s.notifyTasks) return;
   if (kind === 'brief' && !s.notifyBrief) return;
   if (inQuietHours() && !urgent) return;
-  const appName = getSettings().agent.name || 'Covo';
+  const appName = getSettings().agent.name || 'Moat';
   const payload = JSON.stringify({ title: title || appName, body, url, tag: tag || kind, app: appName });
   if (s.webPush) {
     for (const sub of [...db.data.pushSubs]) {

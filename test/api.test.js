@@ -26,7 +26,7 @@ test('bootstrap seeds the demo and masks secrets', async () => {
   assert.ok(b.feed.length >= 1, 'morning brief seeded');
   assert.ok(b.tasks.length >= 5);
   assert.equal(b.settings.provider.anthropic.apiKey, '••••abcd');
-  assert.equal(b.settings.agent.name, 'Covo');
+  assert.equal(b.settings.agent.name, 'Moat');
 });
 
 test('demo flow: start → approval → Paid', async () => {
@@ -70,10 +70,10 @@ test('thread export as Markdown', async () => {
 
 test('API tokens and device pairing', async () => {
   const tok = (await s.req('POST', '/api/security/tokens', { name: 'test' })).body.token;
-  assert.match(tok, /^covo_/);
+  assert.match(tok, /^moat_/);
   const r = await fetch(s.url + '/api/bootstrap', { headers: { Authorization: `Bearer ${tok}` } });
   assert.equal(r.status, 200);
-  const bad = await fetch(s.url + '/api/bootstrap', { headers: { Authorization: 'Bearer covo_nope' } });
+  const bad = await fetch(s.url + '/api/bootstrap', { headers: { Authorization: 'Bearer moat_nope' } });
   assert.equal(bad.status, 401);
   const dev = (await s.req('POST', '/api/devices/pair', { name: 'PC' })).body;
   assert.match(dev.token, /^dev_/);

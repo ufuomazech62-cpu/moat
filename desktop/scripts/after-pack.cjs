@@ -21,8 +21,8 @@ exports.default = async function afterPack(ctx) {
     vi.setFileVersion(v[0], v[1], v[2], 0, lang);
     vi.setProductVersion(v[0], v[1], v[2], 0, lang);
     vi.setStringValues({ lang, codepage: 1200 }, {
-      ProductName: 'Covo', FileDescription: 'Covo', CompanyName: 'Covo contributors', OriginalFilename: 'Covo.exe', InternalName: 'Covo',
-      LegalCopyright: 'MIT License — Covo contributors', ProductVersion: ctx.packager.appInfo.version, FileVersion: ctx.packager.appInfo.version,
+      ProductName: 'Moat', FileDescription: 'Moat', CompanyName: 'Moat contributors', OriginalFilename: 'Moat.exe', InternalName: 'Moat',
+      LegalCopyright: 'MIT License — Moat contributors', ProductVersion: ctx.packager.appInfo.version, FileVersion: ctx.packager.appInfo.version,
     });
     vi.outputToResourceEntries(rsrc.entries);
   }

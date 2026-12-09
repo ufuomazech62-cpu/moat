@@ -1,13 +1,13 @@
-# API — اربط Covo بأي شيء
+# API — اربط Moat بأي شيء
 
 كل شيء بالواجهة متاح عبر REST + WebSocket. للاستعمال الخارجي (سكربتات، iOS Shortcuts، n8n، Zapier، Home Assistant…) أنشئ توكن: Settings ← Security ← **API tokens**، ثم:
 ```
-Authorization: Bearer covo_xxxxxxxx
+Authorization: Bearer moat_xxxxxxxx
 ```
 
 ## أمثلة سريعة
 ```bash
-B=https://covo.example.com; T=covo_xxx
+B=https://moat.example.com; T=moat_xxx
 # أرسل رسالة للوكيل (يرد بالخيط كأنك كتبتها)
 curl -X POST $B/api/messages -H "Authorization: Bearer $T" -H "Content-Type: application/json" -d '{"text":"What needs me today?"}'
 # كل الحالة (الخيط، المهام، الموافقات، الملفات…)
@@ -45,7 +45,7 @@ curl -X POST $B/api/tasks -H "Authorization: Bearer $T" -H "Content-Type: applic
 | GET | `/api/logs` | سجل السيرفر |
 
 ## WebSocket — الأحداث المباشرة
-`wss://host/ws` (كوكي الجلسة أو `?token=covo_…`). كل رسالة: `{"type": "...", "data": {...}}`
+`wss://host/ws` (كوكي الجلسة أو `?token=moat_…`). كل رسالة: `{"type": "...", "data": {...}}`
 | type | متى |
 |---|---|
 | `feed.add` / `feed.update` / `feed.delta` / `feed.remove` | عنصر بالخيط (delta = نص يتدفق) |

@@ -1,10 +1,10 @@
-// Browser edition entry: boots the unmodified Covo server core inside the page.
-// Built by scripts/build-web.mjs into dist/web/js/local/covo-local.js.
+// Browser edition entry: boots the unmodified Moat server core inside the page.
+// Built by scripts/build-web.mjs into dist/web/js/local/moat-local.js.
 import { fsReady, flushNow, fileBlobUrl, writeFileSync, existsSync } from './shims/fs.js';
 
 export async function boot() {
   await fsReady();
-  writeFileSync('/app/package.json', JSON.stringify({ name: 'covo', version: __COVO_VERSION__ }));
+  writeFileSync('/app/package.json', JSON.stringify({ name: 'moat', version: __MOAT_VERSION__ }));
   const firstRun = !existsSync('/app/data/settings.json');
   const config = await import('../server/config.js');
   if (firstRun) {

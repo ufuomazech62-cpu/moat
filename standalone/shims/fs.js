@@ -15,7 +15,7 @@ const parent = (p) => p.slice(0, p.lastIndexOf('/')) || '/';
 function idb() {
   if (dbp) return dbp;
   dbp = new Promise((resolve, reject) => {
-    const r = indexedDB.open('covo-fs', 1);
+    const r = indexedDB.open('moat-fs', 1);
     r.onupgradeneeded = () => r.result.createObjectStore('files');
     r.onsuccess = () => resolve(r.result);
     r.onerror = () => reject(r.error);

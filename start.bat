@@ -1,8 +1,8 @@
 @echo off
 REM ─────────────────────────────────────────────────────────────
-REM  Covo — start on Windows (double-click me)
+REM  Moat — start on Windows (double-click me)
 REM ─────────────────────────────────────────────────────────────
-title Covo
+title Moat
 cd /d "%~dp0"
 where node >nul 2>nul
 if errorlevel 1 (
@@ -19,7 +19,7 @@ if not exist node_modules (
 )
 if "%PORT%"=="" set PORT=8787
 echo.
-echo  Covo is starting on http://localhost:%PORT%
+echo  Moat is starting on http://localhost:%PORT%
 echo  Phone on the same Wi-Fi: http://YOUR-PC-IP:%PORT%   (see docs\DEPLOY_WINDOWS.md)
 echo  Close this window to stop.
 echo.

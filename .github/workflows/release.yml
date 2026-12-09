@@ -24,8 +24,8 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           mkdir -p out
-          (cd dist/web && zip -qr ../../out/Covo-$V-web.zip .)
-          git archive --format=zip --prefix=covo-$V/ -o out/Covo-$V-source.zip HEAD
+          (cd dist/web && zip -qr ../../out/Moat-$V-web.zip .)
+          git archive --format=zip --prefix=moat-$V/ -o out/Moat-$V-source.zip HEAD
       - uses: actions/upload-artifact@v4
         with: { name: web, path: out/* }
 
@@ -96,27 +96,27 @@ jobs:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/covo.jks"
-            echo "COVO_KEYSTORE=$RUNNER_TEMP/covo.jks" >> "$GITHUB_ENV"
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/moat.jks"
+            echo "MOAT_KEYSTORE=$RUNNER_TEMP/moat.jks" >> "$GITHUB_ENV"
           fi
       - name: Build APK
         env:
-          COVO_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          COVO_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          COVO_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          MOAT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MOAT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          MOAT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         working-directory: mobile
         run: |
           npm run sync
           cd android && chmod +x gradlew
           V=$(node -p "require('../../package.json').version")
           mkdir -p ../../out
-          if [ -n "$COVO_KEYSTORE" ]; then
+          if [ -n "$MOAT_KEYSTORE" ]; then
             ./gradlew assembleRelease --no-daemon
-            cp app/build/outputs/apk/release/app-release.apk ../../out/Covo-$V-android.apk
+            cp app/build/outputs/apk/release/app-release.apk ../../out/Moat-$V-android.apk
           else
             echo "::warning::No signing key secrets: publishing a debug-signed APK."
             ./gradlew assembleDebug --no-daemon
-            cp app/build/outputs/apk/debug/app-debug.apk ../../out/Covo-$V-android.apk
+            cp app/build/outputs/apk/debug/app-debug.apk ../../out/Moat-$V-android.apk
           fi
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/*.apk }
@@ -140,5 +140,5 @@ jobs:
           files: files/*
           generate_release_notes: true
           body: |
-            Covo is an independent open-source project, not affiliated with Anthropic.
+            Moat is an independent open-source project, not affiliated with Anthropic.
             Check downloads against `SHA256SUMS.txt`. Builds are not code-signed yet: on Windows choose **More info → Run anyway**.

@@ -82,7 +82,7 @@ export function MessageMenu() {
       ${text && html`<button class="topic-item" style="height:44px" onClick=${act(() => { navigator.clipboard?.writeText(text); toast({ title: t('Copied'), ms: 1200 }); })}><${Icon} name="copy" size="sm" /><span class="t">${t('Copy')}</span></button>`}
       ${text && navigator.share && html`<button class="topic-item" style="height:44px" onClick=${act(() => navigator.share({ text }))}><${Icon} name="share" size="sm" /><span class="t">Share</span></button>`}
       ${lastUser?.text && html`<button class="topic-item" style="height:44px" onClick=${act(() => sendMessage(lastUser.text, lastUser.attachments || []))}><${Icon} name="refresh" size="sm" /><span class="t">${item.kind === 'user' ? 'Send again' : 'Retry'}</span></button>`}
-      ${item.kind === 'user' && text && html`<button class="topic-item" style="height:44px" onClick=${act(() => window.dispatchEvent(new CustomEvent('covo:compose', { detail: text })))}><${Icon} name="edit" size="sm" /><span class="t">${t('Edit')} & resend</span></button>`}
+      ${item.kind === 'user' && text && html`<button class="topic-item" style="height:44px" onClick=${act(() => window.dispatchEvent(new CustomEvent('moat:compose', { detail: text })))}><${Icon} name="edit" size="sm" /><span class="t">${t('Edit')} & resend</span></button>`}
       <button class="topic-item" style="height:44px;color:var(--danger)" onClick=${act(() => api.del(`/api/feed/${item.id}`))}><${Icon} name="trash" size="sm" /><span class="t">Hide from thread</span></button>
       <p class="hint" style="padding:6px 10px 0">Hiding removes it from the screen; the agent's memory of the conversation is unchanged.</p>
     </div>
@@ -105,7 +105,7 @@ export function Feed({ variant = 'm' }) {
   const ap = useStore((s) => s.settings?.appearance || {});
   const dev = useStore((s) => s.settings?.developer?.enabled && s.settings?.developer?.showToolCalls);
   const name = useStore((s) => s.settings?.profile?.name || '');
-  const agentName = useStore((s) => s.settings?.agent?.name || 'Covo');
+  const agentName = useStore((s) => s.settings?.agent?.name || 'Moat');
   const scroller = useRef();
   const stick = useRef(true);
   const topicMap = useMemo(() => Object.fromEntries(topics.map((x) => [x.id, x])), [topics]);

@@ -1,5 +1,6 @@
 import os from 'node:os';
 import { getSettings } from '../config.js';
+import { skillsPromptAddendum } from '../skills.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // System prompt presets. The active prompt is editable in
@@ -86,9 +87,9 @@ const MINIMAL = `You are {{agent_name}}, a helpful, autonomous assistant for {{u
 {{extra}}`;
 
 export const PRESETS = {
-  default: { name: 'Covo (default)', text: DEFAULT },
+  default: { name: 'Moat (default)', text: DEFAULT },
   operator: { name: 'Computer operator', text: OPERATOR },
-  arabic: { name: 'Covo — Arabic first', text: ARABIC },
+  arabic: { name: 'Moat — Arabic first', text: ARABIC },
   minimal: { name: 'Minimal', text: MINIMAL },
 };
 
@@ -110,12 +111,13 @@ function environmentText() {
 export function renderSystemPrompt(appendTemplate = '') {
   const s = getSettings();
   const vars = {
-    agent_name: s.agent.name || 'Covo',
+    agent_name: s.agent.name || 'Moat',
     user_name: s.profile.name || 'the user',
     environment: environmentText(),
     extra: s.systemPrompt.extra ? `\n# Additional instructions from ${s.profile.name || 'the user'}\n${s.systemPrompt.extra}` : '',
   };
-  return (promptTemplate().trim() + appendTemplate).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m)).trim();
+  const skills = skillsPromptAddendum();
+  return (promptTemplate().trim() + appendTemplate + skills).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m)).trim();
 }
 
 export const TASK_ADDENDUM = (task) => `

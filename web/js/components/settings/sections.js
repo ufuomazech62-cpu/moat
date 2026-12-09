@@ -30,7 +30,7 @@ export function ProfileSection() {
       <${SelectItem} title=${t('Timezone')} desc="Used for routines, the morning brief and times in replies." value=${p.timezone} options=${zones} onChange=${(v) => saveSettings({ profile: { timezone: v } })} width=${230} />
     <//>
     <${Group} title="Agent">
-      <${TextItem} title="Agent name" desc="What your agent calls itself ({{agent_name}}). Shown in the app header and notifications." value=${agent.name} onSave=${(v) => saveSettings({ agent: { name: v || 'Covo' } })} />
+      <${TextItem} title="Agent name" desc="What your agent calls itself ({{agent_name}}). Shown in the app header and notifications." value=${agent.name} onSave=${(v) => saveSettings({ agent: { name: v || 'Moat' } })} />
     <//>
   <//>`;
 }
@@ -417,26 +417,26 @@ function TelegramGroup() {
 }
 
 /* ═════════════ Devices ═════════════ */
-// Browser / Android edition: devices need a Covo server; offer to connect to one.
+// Browser / Android edition: devices need a Moat server; offer to connect to one.
 function ConnectServer() {
-  const inApp = /CovoApp/.test(navigator.userAgent);
-  const [url, setUrl] = useState(localStorage.getItem('covo:serverUrl') || '');
-  const unreachable = sessionStorage.getItem('covo:serverUnreachable');
+  const inApp = /MoatApp/.test(navigator.userAgent);
+  const [url, setUrl] = useState(localStorage.getItem('moat:serverUrl') || '');
+  const unreachable = sessionStorage.getItem('moat:serverUnreachable');
   const go = () => {
     let u = url.trim();
     if (!u) return;
     // Bare LAN addresses (192.168.1.5:8787, from the desktop app's tray) are plain HTTP; domains get HTTPS.
     if (!/^https?:\/\//.test(u)) u = (/^(\d{1,3}\.){3}\d{1,3}|:\d+$/.test(u) ? 'http://' : 'https://') + u;
-    if (inApp) localStorage.setItem('covo:serverUrl', u); // the Android app remembers it and opens it on launch
+    if (inApp) localStorage.setItem('moat:serverUrl', u); // the Android app remembers it and opens it on launch
     location.href = u;
   };
   return html`<${Page} title=${t('Devices')} desc="You're using the standalone edition: everything runs inside this app and stays on this device.">
     <${Group} title="Use your computers">
-      <div class="item"><div class="txt"><small>To let the agent run commands, manage files and use your PCs, run Covo as a <b>desktop app</b> or on a <b>server/VPS</b> — then connect this app to it. Your server keeps its own data and settings.</small></div></div>
+      <div class="item"><div class="txt"><small>To let the agent run commands, manage files and use your PCs, run Moat as a <b>desktop app</b> or on a <b>server/VPS</b> — then connect this app to it. Your server keeps its own data and settings.</small></div></div>
       ${unreachable && html`<div class="item"><span class="badge bad">Couldn't reach ${unreachable} — showing the local edition.</span></div>`}
-      <div class="item"><input class="input grow" placeholder="https://covo.example.com" value=${url} onInput=${(e) => setUrl(e.target.value)} onKeyDown=${(e) => e.key === 'Enter' && go()} inputmode="url" autocapitalize="off" spellcheck="false" />
+      <div class="item"><input class="input grow" placeholder="https://moat.example.com" value=${url} onInput=${(e) => setUrl(e.target.value)} onKeyDown=${(e) => e.key === 'Enter' && go()} inputmode="url" autocapitalize="off" spellcheck="false" />
         <button class="btn primary sm" disabled=${!url.trim()} onClick=${go}>Connect</button></div>
-      <div class="item"><div class="txt"><small>${inApp ? 'The app will open your server from now on. To come back to the local edition, open your profile there and choose “Use on this device instead”.' : 'Tip: on your server you can install Covo as an app (browser menu → Install) to get notifications.'}</small></div></div>
+      <div class="item"><div class="txt"><small>${inApp ? 'The app will open your server from now on. To come back to the local edition, open your profile there and choose “Use on this device instead”.' : 'Tip: on your server you can install Moat as an app (browser menu → Install) to get notifications.'}</small></div></div>
     <//>
   <//>`;
 }
@@ -454,7 +454,7 @@ export function DevicesSection() {
   const srv = devices.find((d) => d.id === 'server');
   return html`<${Page} title=${t('Devices')} desc=${`Where your agent can act: ${srv?.desktop ? 'this computer' : 'this server'}, and any computer you pair (Windows, macOS, Linux). Every sensitive action still asks you first.`}>
     <${Group} title=${srv?.desktop ? 'This computer' : 'This server'}>
-      <${ToggleItem} title=${`Let the agent use ${srv?.name || 'this server'}`} desc=${srv?.desktop ? `Run commands and work with files on this computer (${server.platform}). Each sensitive action still asks you first.` : `Run commands and files on the machine running Covo (${server.platform}). Turn on when Covo runs on your own PC; keep off on a shared VPS.`} value=${tools.serverExecution} onChange=${(v) => saveSettings({ tools: { serverExecution: v } })} />
+      <${ToggleItem} title=${`Let the agent use ${srv?.name || 'this server'}`} desc=${srv?.desktop ? `Run commands and work with files on this computer (${server.platform}). Each sensitive action still asks you first.` : `Run commands and files on the machine running Moat (${server.platform}). Turn on when Moat runs on your own PC; keep off on a shared VPS.`} value=${tools.serverExecution} onChange=${(v) => saveSettings({ tools: { serverExecution: v } })} />
       <${TextItem} title="Work folder" desc=${`Default folder for files and commands on ${srv?.desktop ? "this computer" : "this server"}.`} value=${tools.workDir} onSave=${(v) => saveSettings({ tools: { workDir: v } })} width=${300} />
     <//>
     <${Group} title="Paired devices">
@@ -464,17 +464,17 @@ export function DevicesSection() {
         <span class="pill"><span class=${cx('d', d.online && 'on')}></span>${d.online ? 'online' : 'offline'}</span>
         <button class="icon-btn sm" aria-label="Revoke" title="Revoke" onClick=${() => setConfirm(d)}><${Icon} name="trash" size="sm" /></button>
       </div>`)}
-      ${!devices.some((d) => d.kind === 'runner') && html`<div class="item"><span class="hint">No paired devices yet. Pair your PC so the agent can work on it — even when Covo runs on a VPS.</span></div>`}
+      ${!devices.some((d) => d.kind === 'runner') && html`<div class="item"><span class="hint">No paired devices yet. Pair your PC so the agent can work on it — even when Moat runs on a VPS.</span></div>`}
       <div class="item col">
         ${!pair ? html`<div class="row"><input class="input grow" value=${name} onInput=${(e) => setName(e.target.value)} placeholder="Device name" /><button class="btn primary sm" onClick=${doPair}><${Icon} name="link" size="sm" />Pair a device</button></div>`
         : html`<div class="stack" style="gap:10px">
           <b>Pair "${pair.name}"</b>
           <div class="hint">1. Install Node.js 20+ on that computer. 2. Download the runner (3 files) into a folder. 3. Run the command. The token is shown once.</div>
-          <div class="row" style="flex-wrap:wrap">${['covo-device.js', 'tools.js', 'package.json', 'start-device.bat', 'start-device.sh'].map((f) => html`<a class="btn outline sm" href=${`/device/${f}`} download>${f}</a>`)}</div>
+          <div class="row" style="flex-wrap:wrap">${['moat-device.js', 'tools.js', 'package.json', 'start-device.bat', 'start-device.sh'].map((f) => html`<a class="btn outline sm" href=${`/device/${f}`} download>${f}</a>`)}</div>
           <div class="label">Windows (PowerShell)</div>
-          <${CopyBox} text=${`npm install; node covo-device.js --server ${pair.server} --token ${pair.token} --name "${pair.name}"`} />
+          <${CopyBox} text=${`npm install; node moat-device.js --server ${pair.server} --token ${pair.token} --name "${pair.name}"`} />
           <div class="label">macOS / Linux</div>
-          <${CopyBox} text=${`npm install && node covo-device.js --server ${pair.server} --token ${pair.token} --name "${pair.name}"`} />
+          <${CopyBox} text=${`npm install && node moat-device.js --server ${pair.server} --token ${pair.token} --name "${pair.name}"`} />
           <div class="hint">Behind a VPS with HTTPS, use your https:// address. The runner reconnects automatically and can be added to startup (see docs/DEVICES.md).</div>
           <button class="btn outline sm" onClick=${() => setPair(null)}>Done</button>
         </div>`}
@@ -511,7 +511,7 @@ export function NotificationsSection() {
       <${Item} title="From – to"><div class="row"><input class="input" type="time" style="width:120px" value=${n.quietHours.from} onChange=${(e) => set({ quietHours: { from: e.target.value } })} /><span>–</span><input class="input" type="time" style="width:120px" value=${n.quietHours.to} onChange=${(e) => set({ quietHours: { to: e.target.value } })} /></div><//>
     <//>
     <${Group} title="ntfy (optional)">
-      <${TextItem} title="ntfy topic URL" desc="Also send to ntfy.sh or your own ntfy server — works on any phone without installing the PWA." value=${n.ntfyUrl} placeholder="https://ntfy.sh/my-secret-covo-topic" onSave=${(v) => set({ ntfyUrl: v })} width=${320} />
+      <${TextItem} title="ntfy topic URL" desc="Also send to ntfy.sh or your own ntfy server — works on any phone without installing the PWA." value=${n.ntfyUrl} placeholder="https://ntfy.sh/my-secret-moat-topic" onSave=${(v) => set({ ntfyUrl: v })} width=${320} />
     <//>
   <//>`;
 }
@@ -532,11 +532,11 @@ export function SecuritySection() {
   return html`<${Page} title=${t('Security & access')} desc="Who can open your agent, and how outside apps connect to it.">
     <${Group} title="Password">
       <div class="item col">
-        ${data && !data.hasPassword && html`<div class="hint" style="margin:0">No password yet: only this app can open Covo. Set one to sign in from your phone or another computer.</div>`}
+        ${data && !data.hasPassword && html`<div class="hint" style="margin:0">No password yet: only this app can open Moat. Set one to sign in from your phone or another computer.</div>`}
         ${data?.hasPassword !== false && !data?.desktop && html`<input class="input" type="password" placeholder="Current password" value=${pw.current} onInput=${(e) => setPw({ ...pw, current: e.target.value })} autocomplete="current-password" />`}
         <input class="input" type="password" placeholder="New password (6+ characters)" value=${pw.next} onInput=${(e) => setPw({ ...pw, next: e.target.value })} autocomplete="new-password" />
         <div class="row" style="justify-content:flex-end"><button class="btn primary sm" disabled=${(data?.hasPassword !== false && !data?.desktop && !pw.current) || pw.next.length < 6} onClick=${change}>${data?.hasPassword === false ? 'Set password' : 'Change password'}</button></div>
-        <div class="hint">${data?.desktop ? 'The desktop app doesn\'t need the old password: just set a new one. Needed to open Covo from your phone (tray → Allow phone access).' : html`Forgot it? On the server run <code>npm run reset-password -- newpass</code>.`}</div>
+        <div class="hint">${data?.desktop ? 'The desktop app doesn\'t need the old password: just set a new one. Needed to open Moat from your phone (tray → Allow phone access).' : html`Forgot it? On the server run <code>npm run reset-password -- newpass</code>.`}</div>
       </div>
       <${TextItem} title="Stay signed in (days)" type="number" value=${days} onSave=${(v) => saveSettings({ security: { sessionDays: v } })} width=${100} />
     <//>
@@ -546,7 +546,7 @@ export function SecuritySection() {
       <div class="item"><div class="txt"></div><button class="btn outline sm" onClick=${() => api.post('/api/security/signout-others').then(load)}>Sign out all other sessions</button></div>
     <//>
     <${Group} title="API tokens">
-      <div class="item"><div class="txt"><small>Connect scripts, shortcuts (iOS Shortcuts, Tasker), n8n/Zapier or other apps. Send <code>Authorization: Bearer covo_…</code>. See docs/API.md.</small></div></div>
+      <div class="item"><div class="txt"><small>Connect scripts, shortcuts (iOS Shortcuts, Tasker), n8n/Zapier or other apps. Send <code>Authorization: Bearer moat_…</code>. See docs/API.md.</small></div></div>
       ${data?.tokens.map((x) => html`<div class="item"><${Icon} name="key" /><div class="txt"><b>${x.name}</b><small>Created ${fmtTime(x.createdAt)}${x.lastUsed ? ` · last used ${fmtTime(x.lastUsed)}` : ''}</small></div><button class="btn ghost sm" onClick=${() => api.del(`/api/security/tokens/${x.id}`).then(load)}>Revoke</button></div>`)}
       ${newTok && html`<div class="item col"><b>Copy your token now — it won't be shown again.</b><${CopyBox} text=${newTok.token} />
         <div class="hint">Example:</div><${CopyBox} text=${`curl -X POST ${location.origin}/api/messages -H "Authorization: Bearer ${newTok.token}" -H "Content-Type: application/json" -d '{"text":"What needs me today?"}'`} /></div>`}
@@ -571,7 +571,7 @@ export function DataSection() {
     try { await api.post('/api/import', await f.arrayBuffer()); toast({ title: 'Backup restored' }); }
     catch (e) { toast({ title: 'Import failed', body: e.message }); }
   };
-  return html`<${Page} title=${t('Data')} desc=${html`${api.isLocal() ? "Everything lives on this device, in the app's private storage." : html`Everything lives on ${window.covoDesktop ? 'this computer' : 'your server'} in <code>${server.dataDir}</code>.`} Nothing is sent anywhere except to the services you connect.`}>
+  return html`<${Page} title=${t('Data')} desc=${html`${api.isLocal() ? "Everything lives on this device, in the app's private storage." : html`Everything lives on ${window.moatDesktop ? 'this computer' : 'your server'} in <code>${server.dataDir}</code>.`} Nothing is sent anywhere except to the services you connect.`}>
     <${Group} title="Backup">
       <${Item} title="Export everything" desc="Settings, thread, tasks, memory, routines, artifacts metadata (JSON)."><a class="btn outline sm" href="/api/export" download onClick=${downloadVia('/api/export')}><${Icon} name="download" size="sm" />${t('Download')}</a><//>
       <${Item} title="Export the conversation" desc="The whole thread as a readable Markdown file."><a class="btn outline sm" href="/api/export/thread.md" download onClick=${downloadVia('/api/export/thread.md')}><${Icon} name="download" size="sm" />Markdown</a><//>
@@ -620,8 +620,8 @@ export function DeveloperSection() {
 }
 
 /* ═════════════ About ═════════════ */
-const edition = () => window.covoDesktop ? `Desktop app (${{ win32: 'Windows', darwin: 'macOS', linux: 'Linux' }[window.covoDesktop.platform] || window.covoDesktop.platform})`
-  : /CovoApp/.test(navigator.userAgent) ? (api.isLocal() ? 'Android app · runs on this phone' : 'Android app · connected to your server')
+const edition = () => window.moatDesktop ? `Desktop app (${{ win32: 'Windows', darwin: 'macOS', linux: 'Linux' }[window.moatDesktop.platform] || window.moatDesktop.platform})`
+  : /MoatApp/.test(navigator.userAgent) ? (api.isLocal() ? 'Android app · runs on this phone' : 'Android app · connected to your server')
   : api.isLocal() ? 'Browser edition · runs in this browser' : 'Server · open from any browser';
 
 export function AboutSection() {

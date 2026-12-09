@@ -13,7 +13,7 @@ Only the latest release receives security fixes.
 - **Approvals in code, not in the prompt.** Every tool has a category (commands, files, messages, payments, devices, MCP…). Settings → Agent & autonomy decides *Ask / Auto / Block* per category; "Ask" tools don't run until you press Approve. Prompt text cannot bypass this.
 - **Blocked commands.** A deny-list is checked on the server and again on each device runner (`device.config.json`).
 - **Device allow-lists.** Each paired device decides which tools it accepts (`allow`), regardless of what the server asks.
-- **Sandboxed artifacts.** Agent-made pages run in an opaque-origin sandbox (`Content-Security-Policy: sandbox`) and can't call the Covo API with your session.
+- **Sandboxed artifacts.** Agent-made pages run in an opaque-origin sandbox (`Content-Security-Policy: sandbox`) and can't call the Moat API with your session.
 - **Authentication.** scrypt password hash, HttpOnly SameSite session cookie (`Secure` when `SECURE_COOKIES=1`), login rate limiting, hashed API/device tokens shown once, revocable sessions.
 - **Desktop app.** The server listens only on `127.0.0.1` unless you turn on *Allow phone access*. The app window signs itself in with a random key created at each launch (never stored). Other devices can connect only after you set a password **and** turn on *Allow phone access*.
 - **Android app.** The native bridge (saving files, opening links) only answers the top-level app page, using a per-launch key that sandboxed artifact frames can't read. The app asks for no special permissions beyond Internet.

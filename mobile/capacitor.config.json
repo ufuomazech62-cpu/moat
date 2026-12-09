@@ -1,6 +1,6 @@
 {
-  "appId": "app.covo.mobile",
-  "appName": "Covo",
+  "appId": "app.moat.mobile",
+  "appName": "Moat",
   "webDir": "../dist/web",
   "backgroundColor": "#F9F9F6",
   "loggingBehavior": "debug",
@@ -10,7 +10,7 @@
     "allowNavigation": ["*"]
   },
   "android": {
-    "appendUserAgent": "CovoApp",
+    "appendUserAgent": "MoatApp",
     "allowMixedContent": true,
     "captureInput": true,
     "webContentsDebuggingEnabled": false

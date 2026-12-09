@@ -75,7 +75,7 @@ export const listSessions = () => auth.sessions.map(({ tokenHash, ...s }) => s);
 
 // --- API tokens (Bearer) for connecting external apps/scripts ---
 export function createApiToken(name) {
-  const token = 'covo_' + crypto.randomBytes(24).toString('base64url');
+  const token = 'moat_' + crypto.randomBytes(24).toString('base64url');
   const t = { id: id('tok_'), name: name || 'API token', tokenHash: sha(token), createdAt: now(), lastUsed: null };
   auth.apiTokens.push(t);
   persist();

@@ -93,16 +93,16 @@ async function handle(u) {
       const chats = [...(cfg().chats || []), { id: chatId, name: [m.chat.first_name, m.chat.last_name].filter(Boolean).join(' ') || m.chat.title || m.chat.username || String(chatId), linkedAt: Date.now() }];
       updateSettings({ integrations: { telegram: { chats, pairCode: crypto.randomBytes(3).toString('hex').toUpperCase() } } });
       broadcast('integrations', publicStatus());
-      return send(chatId, `✅ Linked to <b>${esc(getSettings().agent.name || 'Covo')}</b>. Message me here anytime. Approvals will show up with buttons.`);
+      return send(chatId, `✅ Linked to <b>${esc(getSettings().agent.name || 'Moat')}</b>. Message me here anytime. Approvals will show up with buttons.`);
     }
-    return send(chatId, 'This is a private assistant. To link it, open Covo → Settings → Tools & connectors → Telegram and send the pairing code shown there.');
+    return send(chatId, 'This is a private assistant. To link it, open Moat → Settings → Tools & connectors → Telegram and send the pairing code shown there.');
   }
   if (text === '/stop') { core.stop(); return send(chatId, 'Stopped.'); }
   if (text === '/status' || text === '/start') {
     const pending = db.data.approvals.filter((a) => a.status === 'pending').length;
     const running = db.data.tasks.filter((t) => ['running', 'queued'].includes(t.status)).length;
     const needs = db.data.tasks.filter((t) => t.status === 'needs_you').length;
-    return send(chatId, `<b>${esc(getSettings().agent.name || 'Covo')}</b> is ${esc(core.getState())}.\n${running} tasks in progress · ${needs + pending} need you.`);
+    return send(chatId, `<b>${esc(getSettings().agent.name || 'Moat')}</b> is ${esc(core.getState())}.\n${running} tasks in progress · ${needs + pending} need you.`);
   }
   const attachments = [];
   const photo = m.photo?.[m.photo.length - 1];
@@ -164,7 +164,7 @@ function deliver(item) {
     const a = db.data.artifacts.find((x) => x.id === item.artifactId);
     if (!a) return;
     sent.add(item.id);
-    return toAll(`${head}📄 <b>${esc(a.title)}</b>${a.summary ? `\n${esc(a.summary)}` : ''}\n<i>Open it in Covo → Make.</i>`);
+    return toAll(`${head}📄 <b>${esc(a.title)}</b>${a.summary ? `\n${esc(a.summary)}` : ''}\n<i>Open it in Moat → Make.</i>`);
   }
   if (item.kind === 'error') { sent.add(item.id); return toAll(`⚠️ ${esc(item.text)}`); }
 }

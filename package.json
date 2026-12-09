@@ -1,5 +1,5 @@
 {
-  "name": "covo",
+  "name": "moat",
   "version": "1.0.0",
   "description": "Open-source, self-hosted autonomous AI agent with a mobile + desktop chat UI. Runs on Windows, macOS, Linux or a VPS.",
   "type": "module",
@@ -11,7 +11,7 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "device": "node device/covo-device.js",
+    "device": "node device/moat-device.js",
     "reset-password": "node server/cli.js reset-password",
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "build:web": "node scripts/build-web.mjs",
@@ -38,11 +38,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/hmody1m/covo.git"
+    "url": "https://github.com/ufuomazech62-cpu/moat.git"
   },
-  "homepage": "https://github.com/hmody1m/covo#readme",
+  "homepage": "https://github.com/ufuomazech62-cpu/moat#readme",
   "bugs": {
-    "url": "https://github.com/hmody1m/covo/issues"
+    "url": "https://github.com/ufuomazech62-cpu/moat/issues"
   },
   "keywords": [
     "ai-agent",

@@ -1,5 +1,5 @@
 {
-  "server": "https://covo.example.com",
+  "server": "https://moat.example.com",
   "token": "dev_paste_token_here",
   "name": "My Windows PC",
   "workdir": "C:\\Users\\me\\Documents",

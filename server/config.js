@@ -41,7 +41,7 @@ export const DEFAULT_SETTINGS = {
     openai: { baseURL: 'http://localhost:11434/v1', apiKey: '', model: 'llama3.1', maxTokens: 4096 },
   },
   agent: {
-    name: 'Covo',
+    name: 'Moat',
     autonomy: 'balanced',     // supervised | balanced | autonomous
     approvals: {              // ask | auto | block
       messages: 'ask', payments: 'ask', shell: 'ask', files_write: 'ask', files_read: 'auto',
@@ -58,7 +58,7 @@ export const DEFAULT_SETTINGS = {
   systemPrompt: { custom: '', preset: 'default', extra: '' },
   tools: {
     builtins: { shell: true, files: true, http: true, artifacts: true, tasks: true, memory: true, routines: true, notify: true, email: true, device: true },
-    serverExecution: process.env.COVO_DESKTOP === '1' || process.platform === 'win32' || process.platform === 'darwin',
+    serverExecution: process.env.MOAT_DESKTOP === '1' || process.platform === 'win32' || process.platform === 'darwin',
     workDir: path.join(DATA_DIR, 'workspace'),
     shellTimeoutSec: 120,
     blockedCommands: ['rm -rf /', 'mkfs', 'format c:', ':(){ :|:& };:', 'shutdown', 'Remove-Item -Recurse C:\\'],
@@ -68,6 +68,8 @@ export const DEFAULT_SETTINGS = {
   devices: { defaultTarget: 'auto' }, // auto | server | <deviceId>
   integrations: {
     telegram: { enabled: false, botToken: '', chats: [], pairCode: '' }, // chats: [{ id, name, linkedAt }]
+    // Server-only Composio key. Managed by the operator; masked to the browser.
+    composio: { apiKey: process.env.COMPOSIO_API_KEY || process.env.ADVYBE_COMPOSIO_API_KEY || '' },
   },
   notifications: {
     webPush: true, ntfyUrl: '', notifyApprovals: true, notifyTasks: true, notifyBrief: true,
@@ -77,7 +79,7 @@ export const DEFAULT_SETTINGS = {
   developer: { enabled: false, showToolCalls: true, showUsage: true, requestOverrides: '{}' },
 };
 
-const SECRET_PATHS = [['provider', 'anthropic', 'apiKey'], ['provider', 'openai', 'apiKey'], ['email', 'pass'], ['integrations', 'telegram', 'botToken']];
+const SECRET_PATHS = [['provider', 'anthropic', 'apiKey'], ['provider', 'openai', 'apiKey'], ['email', 'pass'], ['integrations', 'telegram', 'botToken'], ['integrations', 'composio', 'apiKey']];
 
 let settings = deepMerge(structuredClone(DEFAULT_SETTINGS), readJson(FILE, {}));
 fs.mkdirSync(settings.tools.workDir, { recursive: true });

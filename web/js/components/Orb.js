@@ -1,7 +1,7 @@
 import { html } from '../../vendor/preact-htm.js';
 import { useStore } from '../store.js';
 
-// The animated Covo orb.
+// The animated Moat orb.
 // Mark: a coral blob with an ink orbit ring and a small "partner" dot.
 // States: idle (ring sways) · thinking (ring draws itself) · writing (blob wobbles)
 //         working (the dot orbits = using tools) · waiting (needs you, pulses) · listening (voice)

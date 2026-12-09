@@ -149,8 +149,8 @@ export async function boot() {
   installNativeLinks();
   render(html`<${App} />`, document.getElementById('app'));
   try {
-    if (window.COVO_STANDALONE) {
-      // Browser / Android edition: run locally, unless the user connected a Covo server.
+    if (window.MOAT_STANDALONE) {
+      // Browser / Android edition: run locally, unless the user connected a Moat server.
       const { localTransport, maybeOpenServer } = await import('./standalone.js');
       if (await maybeOpenServer()) return;
       useTransport(await localTransport());
@@ -158,11 +158,11 @@ export async function boot() {
     const st = await api.get('/api/auth/status');
     set({ appName: st.appName });
     // Desktop app: the window signs itself in (desktop/main.cjs).
-    if (window.covoDesktop && !st.desktop) return window.covoDesktop.signIn();
+    if (window.moatDesktop && !st.desktop) return window.moatDesktop.signIn();
     if (!st.setup) return set({ boot: 'setup' });
     if (!st.authed) return set({ boot: 'login' });
     const b = await api.refresh(); // also opens the live connection (see wrapper below)
-    window.covoDesktop?.on('settings', (id) => setUI({ settings: id || 'general' }));
+    window.moatDesktop?.on('settings', (id) => setUI({ settings: id || 'general' }));
     // deep links from notifications: /?approval=… /?task=… /?tab=…
     const q = new URLSearchParams(location.search);
     if (q.get('task')) setUI({ task: q.get('task'), panel: 'task' });
@@ -177,4 +177,4 @@ export async function boot() {
 // First successful refresh (after boot, login or setup) opens the live connection.
 // Demo: the agent then proactively continues the story.
 const origRefresh = api.refresh;
-api.refresh = async () => { const b = await origRefresh(); if (!window.__covoConnected) { window.__covoConnected = true; api.connect(); registerSW(); if (b.provider === 'demo') api.post('/api/demo/start').catch(() => {}); } return b; };
+api.refresh = async () => { const b = await origRefresh(); if (!window.__moatConnected) { window.__moatConnected = true; api.connect(); registerSW(); if (b.provider === 'demo') api.post('/api/demo/start').catch(() => {}); } return b; };

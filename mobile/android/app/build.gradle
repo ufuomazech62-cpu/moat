@@ -13,7 +13,7 @@ android {
     namespace = "app.covo.mobile"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "app.covo.mobile"
+        applicationId "app.moat.mobile"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode vMaj * 10000 + vMin * 100 + vPatch

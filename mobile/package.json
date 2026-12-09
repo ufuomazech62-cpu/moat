@@ -1,8 +1,8 @@
 {
-  "name": "covo-mobile",
+  "name": "moat-mobile",
   "private": true,
   "version": "1.0.0",
-  "description": "Covo Android app (Capacitor). Wraps the standalone edition from dist/web.",
+  "description": "Moat Android app (Capacitor). Wraps the standalone edition from dist/web.",
   "license": "MIT",
   "scripts": {
     "sync": "node ../scripts/build-web.mjs && cap sync android",

@@ -57,7 +57,7 @@ export function Drawer() {
   const nav = (tab) => () => { setUI({ tab, drawer: false, topicFilter: null }); };
   return html`<div class="overlay" onClick=${close}></div>
   <nav class="drawer" aria-label="Menu">
-    <div class="row" style="padding:12px 12px 8px"><${Orb} size=${34} /><b class="serif grow" style="font-size:var(--fs-xl);font-weight:500">${s.settings?.agent?.name || 'Covo'}</b>
+    <div class="row" style="padding:12px 12px 8px"><${Orb} size=${34} /><b class="serif grow" style="font-size:var(--fs-xl);font-weight:500">${s.settings?.agent?.name || 'Moat'}</b>
       <button class="icon-btn" aria-label=${t('Close')} onClick=${close}><${Icon} name="x" /></button></div>
     <div style="padding:0 12px 8px"><div class="composer" style="padding:2px 8px"><${Icon} name="search" size="sm" cls="muted" /><input value=${q} onInput=${(e) => setQ(e.target.value)} placeholder=${t('Search')} style="flex:1;border:0;outline:0;background:transparent;height:34px" /></div></div>
     <div class="scroll" style="flex:1;min-height:0">
@@ -91,7 +91,7 @@ export function Sidebar() {
   const online = s.devices.filter((d) => d.online && d.enabled).length;
   const p = s.settings?.profile || {};
   return html`<aside class="d-side">
-    <div class="brand"><${Orb} /><b class="grow">${s.settings?.agent?.name || 'Covo'}</b>
+    <div class="brand"><${Orb} /><b class="grow">${s.settings?.agent?.name || 'Moat'}</b>
       ${s.provider === 'demo' && html`<button class="badge warn" onClick=${() => setUI({ settings: 'model' })} title=${t('Connect a model')}>${t('Demo mode')}</button>`}</div>
     <div style="padding:0 10px 6px"><div class="composer" style="padding:0 8px;box-shadow:none;border-radius:var(--r-md)"><${Icon} name="search" size="sm" cls="muted" /><input value=${q} onInput=${(e) => setQ(e.target.value)} placeholder=${t('Search')} style="flex:1;min-width:0;border:0;outline:0;background:transparent;height:34px;font-size:var(--fs-md)" /></div></div>
     <div class="scroll" style="flex:1;min-height:0">
@@ -167,7 +167,7 @@ export function ProfileSheet() {
         <div class="item link" onClick=${() => setUI({ profile: false, settings: 'general' })}><${Icon} name="settings" /><div class="txt"><b>${t('Settings')}</b></div><${Icon} name="right" size="sm" cls="flip-rtl" /></div>
         ${installEvt && html`<div class="item link" onClick=${() => installEvt.prompt()}><${Icon} name="download" /><div class="txt"><b>Install app</b><small>Add to your home screen / desktop</small></div></div>`}
       </div>
-      ${/CovoApp/.test(navigator.userAgent) && !api.isLocal() && html`<button class="btn outline" onClick=${() => { location.href = 'https://localhost/?disconnect=1'; }}><${Icon} name="phone" size="sm" />Use on this device instead</button>`}
+      ${/MoatApp/.test(navigator.userAgent) && !api.isLocal() && html`<button class="btn outline" onClick=${() => { location.href = 'https://localhost/?disconnect=1'; }}><${Icon} name="phone" size="sm" />Use on this device instead</button>`}
       ${!api.isStatic() && html`<button class="btn outline" onClick=${signOut}><${Icon} name="logout" size="sm" />${t('Sign out')}</button>`}
     </div>
   <//>`;
