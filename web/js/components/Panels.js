@@ -66,9 +66,11 @@ export function Drawer() {
         <b style="font-size:var(--fs-sm)">${t('Demo mode')}</b><div class="hint" style="color:var(--ink-2);margin:2px 0 8px">You're watching a scripted demo. Connect Claude to run your own agent.</div>
         <button class="btn primary sm" onClick=${() => setUI({ drawer: false, settings: 'model' })}>${t('Connect a model')}</button></div>`}
       <div class="nav">
+        <button class=${s.ui.tab === 'home' ? 'on' : ''} onClick=${nav('home')}><${Icon} name="home" />${t('Home')}</button>
         <button class=${s.ui.tab === 'chat' ? 'on' : ''} onClick=${nav('chat')}><${Icon} name="chat" />${t('Chat')}</button>
         <button class=${s.ui.tab === 'tasks' ? 'on' : ''} onClick=${nav('tasks')}><${Icon} name="tasks" />${t('Tasks')}${needs > 0 && html`<span class="count">${needs}</span>`}</button>
-        <button class=${s.ui.tab === 'make' ? 'on' : ''} onClick=${nav('make')}><${Icon} name="make" />${t('Make')}</button>
+        <button class=${s.ui.tab === 'integrations' ? 'on' : ''} onClick=${nav('integrations')}><${Icon} name="plug" />${t('Integrations')}</button>
+        <button class=${s.ui.tab === 'analytics' ? 'on' : ''} onClick=${nav('analytics')}><${Icon} name="chart" />${t('Analytics')}</button>
       </div>
       <div class="side-sec"><h4>${t('Topics')}</h4><${TopicList} onPick=${close} /></div>
       <div class="side-sec"><h4>${t('Routines')}</h4>
@@ -97,9 +99,11 @@ export function Sidebar() {
     <div class="scroll" style="flex:1;min-height:0">
       ${r ? html`<div style="padding:0 8px"><${SearchResults} r=${r} done=${() => setQ('')} /></div>` : html`
       <div class="nav">
+        <button class=${s.ui.tab === 'home' ? 'on' : ''} onClick=${() => setUI({ tab: 'home', topicFilter: null })}><${Icon} name="home" />${t('Home')}</button>
         <button class=${s.ui.tab === 'chat' ? 'on' : ''} onClick=${() => setUI({ tab: 'chat', topicFilter: null })}><${Icon} name="chat" />${t('Chat')}</button>
         <button class=${s.ui.tab === 'tasks' ? 'on' : ''} onClick=${() => setUI({ tab: 'tasks' })}><${Icon} name="tasks" />${t('Tasks')}${needs > 0 && html`<span class="count">${needs}</span>`}</button>
-        <button class=${s.ui.tab === 'make' ? 'on' : ''} onClick=${() => setUI({ tab: 'make' })}><${Icon} name="make" />${t('Make')}</button>
+        <button class=${s.ui.tab === 'integrations' ? 'on' : ''} onClick=${() => setUI({ tab: 'integrations' })}><${Icon} name="plug" />${t('Integrations')}</button>
+        <button class=${s.ui.tab === 'analytics' ? 'on' : ''} onClick=${() => setUI({ tab: 'analytics' })}><${Icon} name="chart" />${t('Analytics')}</button>
       </div>
       <div class="side-sec"><h4>${t('Topics')}</h4><${TopicList} /></div>
       <div class="side-sec"><h4>${t('Routines')}<button class="icon-btn sm" aria-label="Edit routines" onClick=${() => setUI({ settings: 'routines' })}><${Icon} name="plus" size="sm" /></button></h4>

@@ -11,6 +11,9 @@ import { Feed, MessageMenu } from './components/Feed.js';
 import { Composer, Suggestions } from './components/Composer.js';
 import { TasksView, TaskDetail } from './components/Tasks.js';
 import { MakeView, ArtifactViewer } from './components/Make.js';
+import { HomeView } from './components/Home.js';
+import { IntegrationsView } from './components/Integrations.js';
+import { AnalyticsView } from './components/Analytics.js';
 import { Drawer, Sidebar, Overview, ProfileSheet, VoiceMode } from './components/Panels.js';
 import { Settings } from './components/Settings.js';
 import { Login, Setup } from './components/Auth.js';
@@ -35,9 +38,11 @@ function TabBar() {
   const needs = useStore(needsCount);
   const go = (id) => setUI({ tab: id, topicFilter: null });
   return html`<nav class="tabbar" aria-label="Sections">
+    <button class=${tab === 'home' ? 'on' : ''} onClick=${() => go('home')} aria-current=${tab === 'home'}><${Icon} name="home" />${t('Home')}</button>
     <button class=${tab === 'chat' ? 'on' : ''} onClick=${() => go('chat')} aria-current=${tab === 'chat'}><${Icon} name="chat" />${t('Chat')}</button>
     <button class=${tab === 'tasks' ? 'on' : ''} onClick=${() => go('tasks')} aria-current=${tab === 'tasks'}><${Icon} name="tasks" />${t('Tasks')}${needs > 0 && html`<span class="count">${needs}</span>`}</button>
-    <button class=${tab === 'make' ? 'on' : ''} onClick=${() => go('make')} aria-current=${tab === 'make'}><${Icon} name="make" />${t('Make')}</button>
+    <button class=${tab === 'integrations' ? 'on' : ''} onClick=${() => go('integrations')} aria-current=${tab === 'integrations'}><${Icon} name="plug" />${t('Integrations')}</button>
+    <button class=${tab === 'analytics' ? 'on' : ''} onClick=${() => go('analytics')} aria-current=${tab === 'analytics'}><${Icon} name="chart" />${t('Analytics')}</button>
   </nav>`;
 }
 
@@ -65,8 +70,11 @@ function MobileApp() {
       <button class="circle-btn" aria-label=${t('Profile')} onClick=${() => setUI({ profile: true })} style=${p.avatarColor ? `background:${p.avatarColor};color:#fff;border-color:transparent` : ''}>${(p.name || 'U').charAt(0).toUpperCase()}</button>
     </header>
     <main class="m-body">
+      ${tab === 'home' && html`<div class="m-page scroll"><${HomeView} /></div>`}
       ${tab === 'chat' && html`<${Feed} variant="m" />`}
       ${tab === 'tasks' && html`<div class="m-page scroll"><${TasksView} /></div>`}
+      ${tab === 'integrations' && html`<div class="m-page scroll"><${IntegrationsView} /></div>`}
+      ${tab === 'analytics' && html`<div class="m-page scroll"><${AnalyticsView} /></div>`}
       ${tab === 'make' && html`<div class="m-page scroll"><${MakeView} /></div>`}
     </main>
     <div class="m-bottom">
@@ -94,9 +102,12 @@ function DesktopApp() {
           <button class="icon-btn" title=${t('Overview')} aria-label=${t('Overview')} onClick=${() => setUI({ panel: panel === 'none' ? 'overview' : 'none', viewer: null, task: null })}><${Icon} name="panel" /></button>
         </div>
       </header>
+      ${tab === 'home' && html`<div class="d-page scroll" style="padding-top:96px"><div class="d-center"><${HomeView} /></div></div>`}
       ${tab === 'chat' && html`<${Feed} variant="d" />
         <div class="d-bottom"><div class="d-center"><${Suggestions} /><${Composer} autoFocus /></div></div>`}
       ${tab === 'tasks' && html`<div class="d-page scroll" style="padding-top:96px"><div class="d-center"><${TasksView} /></div></div>`}
+      ${tab === 'integrations' && html`<div class="d-page scroll" style="padding-top:96px"><div class="d-center"><${IntegrationsView} /></div></div>`}
+      ${tab === 'analytics' && html`<div class="d-page scroll" style="padding-top:96px"><div class="d-center"><${AnalyticsView} /></div></div>`}
       ${tab === 'make' && html`<div class="d-page scroll" style="padding-top:96px"><div style="max-width:1100px;margin:0 auto"><${MakeView} /></div></div>`}
     </main>
     ${right}
@@ -137,9 +148,11 @@ window.addEventListener('keydown', (e) => {
   const s = get();
   if (s.boot !== 'ready') return;
   if (e.key === ',') { e.preventDefault(); setUI({ settings: s.ui.layout === 'desktop' ? 'profile' : 'general' }); }
-  else if (e.key === '1') setUI({ tab: 'chat' });
-  else if (e.key === '2') setUI({ tab: 'tasks' });
-  else if (e.key === '3') setUI({ tab: 'make' });
+  else if (e.key === '1') setUI({ tab: 'home' });
+  else if (e.key === '2') setUI({ tab: 'chat' });
+  else if (e.key === '3') setUI({ tab: 'tasks' });
+  else if (e.key === '4') setUI({ tab: 'integrations' });
+  else if (e.key === '5') setUI({ tab: 'analytics' });
   else if (e.key === '/') { const i = document.querySelector('.d-side input, .drawer input'); if (i) { e.preventDefault(); i.focus(); } }
   else if (e.key === 'Escape') setUI({ settings: null, viewer: null, task: null, profile: false, drawer: false, voice: false, legal: null });
 });

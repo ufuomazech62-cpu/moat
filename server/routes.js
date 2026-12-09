@@ -20,6 +20,7 @@ import { anthropicTest, anthropicModels, resetAnthropicDegraded } from './agent/
 import { openaiTest } from './agent/providers/openai.js';
 import { artifactToHtml } from '../web/js/lib/artifact-html.js';
 import { publicStatus as integrationStatus, restartTelegram } from './integrations/telegram.js';
+import * as composio from './composio.js';
 
 export const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 const SECURE = process.env.SECURE_COOKIES === '1';
@@ -426,6 +427,83 @@ r.post('/api/reset', async (req, res) => {
   else if (b.scope === 'all') { resetDb(false); resetSettings(); (db.data.meta ||= {}).seeded = false; }
   broadcast('reload', {});
   send(res, 200, { ok: true });
+});
+
+/* ───────────── integrations (categorized apps + MCP) ───────────── */
+// Covers every connectable app (paid ads, social, shops, messaging) from the
+// Composio layer, plus native integrations and configured MCP servers.
+r.get('/api/integrations', async (req, res) => {
+  const apps = composio.supportedToolkits();
+  const live = await composio.connectedStatus().catch(() => apps.map((a) => ({ toolkit: a.toolkit, connected: false })));
+  const byToolkit = Object.fromEntries(live.map((c) => [c.toolkit, !!c.connected]));
+  const order = ['Paid ads', 'Social', 'Shops', 'Messaging', 'Other'];
+  const groups = order.map((category) => ({
+    category,
+    apps: apps.filter((a) => (a.category || 'Other') === category).map((a) => ({
+      id: `cmp_${a.toolkit}`,
+      name: a.label,
+      description: a.description,
+      category: a.category,
+      toolkit: a.toolkit,
+      connected: !!byToolkit[a.toolkit],
+      needsOauthApp: ['tiktok', 'shopify', 'ebay', 'linkedin_ads'].includes(a.toolkit),
+    })),
+  })).filter((g) => g.apps.length);
+  const mcp = mcpStatus().map((s) => ({ id: s.id, name: s.name, status: s.status, tools: s.tools.length }));
+  const native = [
+    { id: 'native_telegram', name: 'Telegram', category: 'Messaging', description: 'Pair Telegram with approval buttons and updates.', connected: !!(integrationStatus()?.connected || integrationStatus()?.paired) },
+  ];
+  const all = groups.flatMap((g) => g.apps).concat(native);
+  send(res, 200, {
+    configured: composio.isConfigured(),
+    groups,
+    mcp,
+    native,
+    summary: { total: all.length + mcp.length, connected: all.filter((a) => a.connected).length + mcp.filter((m) => m.status === 'ready').length },
+  });
+});
+
+r.post('/api/integrations/connect', async (req, res) => {
+  const b = await readJsonBody(req);
+  const result = await composio.connectLink(b.toolkit);
+  send(res, 200, result);
+});
+
+/* ───────────── analytics (ad performance overview) ───────────── */
+// Organized view of ad spend and performance across connected channels.
+// Sample figures match the marketing site until live ad-platform sync lands.
+r.get('/api/analytics', async (req, res) => {
+  const conn = await composio.connectedStatus().catch(() => []);
+  const connected = Object.fromEntries(conn.map((c) => [c.toolkit, !!c.connected]));
+  const channels = [
+    { id: 'metaads', name: 'Meta Ads', spend: 1340, cpa: 24.8, roas: 3.6, connected: !!connected.metaads },
+    { id: 'googleads', name: 'Google Ads', spend: 1120, cpa: 31.2, roas: 2.9, connected: !!connected.googleads },
+    { id: 'tiktok_ads', name: 'TikTok Ads', spend: 886, cpa: 26.4, roas: 3.1, connected: !!connected.tiktok_ads },
+  ];
+  const campaigns = [
+    { name: 'Summer linen Reel', channel: 'Meta Ads', spend: 620, purchases: 26, cpa: 23.85, roas: 4.1 },
+    { name: 'Prospecting', channel: 'Google Ads', spend: 540, purchases: 17, cpa: 31.76, roas: 2.7 },
+    { name: 'Brand search', channel: 'Google Ads', spend: 310, purchases: 14, cpa: 22.14, roas: 5.2 },
+    { name: 'Spark ads', channel: 'TikTok Ads', spend: 486, purchases: 18, cpa: 27.0, roas: 3.3 },
+    { name: 'Retargeting', channel: 'Meta Ads', spend: 390, purchases: 21, cpa: 18.57, roas: 4.8 },
+  ];
+  const spend = channels.reduce((s, c) => s + c.spend, 0);
+  const purchases = campaigns.reduce((s, c) => s + c.purchases, 0);
+  const revenue = campaigns.reduce((s, c) => s + c.spend * c.roas, 0);
+  send(res, 200, {
+    today: {
+      spend, delta: 12, purchases, cpa: Math.round((spend / purchases) * 100) / 100,
+      roas: Math.round((revenue / spend) * 10) / 10, revenue: Math.round(revenue),
+    },
+    channels,
+    campaigns,
+    insight: {
+      title: 'One smart move',
+      text: 'Pause the weakest TikTok ad set and move $300/day to Summer linen Reel — it is returning 4.1×.',
+      action: 'Ask Moat to do it',
+    },
+    sample: true,
+  });
 });
 
 /* ───────────── logs ───────────── */

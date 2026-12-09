@@ -9,7 +9,7 @@ export const store = {
     feed: [], topics: [], tasks: [], artifacts: [], approvals: [], memory: [], routines: [],
     devices: [], mcp: [], usage: null, suggestions: [], emailConfigured: false, vapidKey: '', categories: {}, presets: {}, server: {},
     ui: {
-      tab: 'chat', drawer: false, profile: false, settings: null, viewer: null, task: null,
+      tab: 'home', drawer: false, profile: false, settings: null, viewer: null, task: null,
       topicFilter: null, toasts: [], voice: false, panel: 'overview', layout: 'mobile', search: '', legal: null, msgMenu: null,
     },
   },
