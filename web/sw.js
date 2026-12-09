@@ -1,8 +1,9 @@
 // Moat service worker: offline app shell + Web Push (lock-screen notifications).
-const CACHE = 'moat-shell-v2';
+const CACHE = 'moat-shell-v3';
 // Paths are relative to the service worker, so the app also works from a sub-path (GitHub Pages).
 const BASE = new URL('./', self.location).pathname;
-const SHELL = ['', 'css/tokens.css', 'css/app.css', 'vendor/preact-htm.js', 'icons/icon.svg', 'manifest.webmanifest', 'fonts/fonts.css'].map((p) => BASE + p);
+const VER = '?v=20261209c';
+const SHELL = ['', 'css/tokens.css', 'css/app.css', 'vendor/preact-htm.js', 'icons/icon.svg', 'manifest.webmanifest', 'fonts/fonts.css'].map((p) => BASE + p + (p.includes('css/') ? VER : ''));
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}));
