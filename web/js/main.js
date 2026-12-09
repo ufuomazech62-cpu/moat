@@ -41,7 +41,7 @@ function TabBar() {
     <button class=${tab === 'home' ? 'on' : ''} onClick=${() => go('home')} aria-current=${tab === 'home'}><${Icon} name="home" />${t('Home')}</button>
     <button class=${tab === 'chat' ? 'on' : ''} onClick=${() => go('chat')} aria-current=${tab === 'chat'}><${Icon} name="chat" />${t('Chat')}</button>
     <button class=${tab === 'tasks' ? 'on' : ''} onClick=${() => go('tasks')} aria-current=${tab === 'tasks'}><${Icon} name="tasks" />${t('Tasks')}${needs > 0 && html`<span class="count">${needs}</span>`}</button>
-    <button class=${tab === 'integrations' ? 'on' : ''} onClick=${() => go('integrations')} aria-current=${tab === 'integrations'}><${Icon} name="plug" />${t('Integrations')}</button>
+    <button class=${tab === 'integrations' ? 'on' : ''} onClick=${() => go('integrations')} aria-current=${tab === 'integrations'}><${Icon} name="grid" />${t('Integrations')}</button>
     <button class=${tab === 'analytics' ? 'on' : ''} onClick=${() => go('analytics')} aria-current=${tab === 'analytics'}><${Icon} name="chart" />${t('Analytics')}</button>
   </nav>`;
 }

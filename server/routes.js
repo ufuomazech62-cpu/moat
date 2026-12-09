@@ -434,7 +434,8 @@ r.post('/api/reset', async (req, res) => {
 // Composio layer, plus native integrations and configured MCP servers.
 r.get('/api/integrations', async (req, res) => {
   const apps = composio.supportedToolkits();
-  const live = await composio.connectedStatus().catch(() => apps.map((a) => ({ toolkit: a.toolkit, connected: false })));
+  const force = String(req.query?.force || '') === '1';
+  const live = await composio.connectedStatus(force).catch(() => apps.map((a) => ({ toolkit: a.toolkit, connected: false })));
   const byToolkit = Object.fromEntries(live.map((c) => [c.toolkit, !!c.connected]));
   const order = ['Paid ads', 'Social', 'Shops', 'Messaging', 'Other'];
   const groups = order.map((category) => ({

@@ -32,6 +32,7 @@ export function HomeView() {
     <div class="home-hero">
       <div class="home-hero-top">
         <div>
+          <div class="home-eyebrow"><${Icon} name="home" size="sm" />${t('Home')}</div>
           <div class="home-hi">${greeting()}${name}.</div>
           <div class="home-sub">${t("Here's where things stand.")}</div>
         </div>
@@ -53,7 +54,7 @@ export function HomeView() {
         <div class="hint">${analytics ? `${'$' + Math.round(analytics.today.spend).toLocaleString('en-US')} ${t('spent today')}` : t('Ads at a glance')}</div>
       </button>
       <button class="home-tile" onClick=${() => go('integrations')}>
-        <span class="home-tile-ic vio"><${Icon} name="plug" /></span>
+        <span class="home-tile-ic vio"><${Icon} name="grid" /></span>
         <b>${t('Integrations')}</b>
         <div class="hint">${t('Connect ads & socials')}</div>
       </button>

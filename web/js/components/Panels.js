@@ -69,7 +69,7 @@ export function Drawer() {
         <button class=${s.ui.tab === 'home' ? 'on' : ''} onClick=${nav('home')}><${Icon} name="home" />${t('Home')}</button>
         <button class=${s.ui.tab === 'chat' ? 'on' : ''} onClick=${nav('chat')}><${Icon} name="chat" />${t('Chat')}</button>
         <button class=${s.ui.tab === 'tasks' ? 'on' : ''} onClick=${nav('tasks')}><${Icon} name="tasks" />${t('Tasks')}${needs > 0 && html`<span class="count">${needs}</span>`}</button>
-        <button class=${s.ui.tab === 'integrations' ? 'on' : ''} onClick=${nav('integrations')}><${Icon} name="plug" />${t('Integrations')}</button>
+        <button class=${s.ui.tab === 'integrations' ? 'on' : ''} onClick=${nav('integrations')}><${Icon} name="grid" />${t('Integrations')}</button>
         <button class=${s.ui.tab === 'analytics' ? 'on' : ''} onClick=${nav('analytics')}><${Icon} name="chart" />${t('Analytics')}</button>
       </div>
       <div class="side-sec"><h4>${t('Topics')}</h4><${TopicList} onPick=${close} /></div>
@@ -102,7 +102,7 @@ export function Sidebar() {
         <button class=${s.ui.tab === 'home' ? 'on' : ''} onClick=${() => setUI({ tab: 'home', topicFilter: null })}><${Icon} name="home" />${t('Home')}</button>
         <button class=${s.ui.tab === 'chat' ? 'on' : ''} onClick=${() => setUI({ tab: 'chat', topicFilter: null })}><${Icon} name="chat" />${t('Chat')}</button>
         <button class=${s.ui.tab === 'tasks' ? 'on' : ''} onClick=${() => setUI({ tab: 'tasks' })}><${Icon} name="tasks" />${t('Tasks')}${needs > 0 && html`<span class="count">${needs}</span>`}</button>
-        <button class=${s.ui.tab === 'integrations' ? 'on' : ''} onClick=${() => setUI({ tab: 'integrations' })}><${Icon} name="plug" />${t('Integrations')}</button>
+        <button class=${s.ui.tab === 'integrations' ? 'on' : ''} onClick=${() => setUI({ tab: 'integrations' })}><${Icon} name="grid" />${t('Integrations')}</button>
         <button class=${s.ui.tab === 'analytics' ? 'on' : ''} onClick=${() => setUI({ tab: 'analytics' })}><${Icon} name="chart" />${t('Analytics')}</button>
       </div>
       <div class="side-sec"><h4>${t('Topics')}</h4><${TopicList} /></div>

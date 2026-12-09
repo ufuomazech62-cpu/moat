@@ -1,5 +1,6 @@
 import { html, useState, useEffect } from '../../vendor/preact-htm.js';
 import { Icon } from '../lib/icons.js';
+import { BrandLogo, brandForToolkit, BRAND_HEX } from '../lib/brands.js';
 import { t } from '../lib/i18n.js';
 import { api } from '../api.js';
 import { useStore, setUI } from '../store.js';
@@ -39,13 +40,21 @@ function Move({ m }) {
 function Channels({ rows }) {
   return html`<div class="an-card">
     <div class="an-card-head"><b>${t('Channels')}</b><span class="hint">${t('Spend · CPA · ROAS')}</span></div>
-    ${rows.map((c) => html`<div class="an-ch" key=${c.id}>
-      <div class="an-ch-name"><span class="an-dot ${c.id}"></span>${c.name} ${c.connected ? html`<span class="pill ok"><span class="d on"></span></span>` : html`<span class="pill"><span class="d"></span></span>`}</div>
+    ${rows.map((c) => {
+      const brand = brandForToolkit(c.id);
+      return html`<div class="an-ch" key=${c.id}>
+      <div class="an-ch-name">
+        <span class="an-brand" style=${`--brand:${BRAND_HEX[brand] || 'var(--ink-2)'}`}><${BrandLogo} brand=${brand} size=${20} /></span>
+        <span>${c.name}</span>
+        ${c.connected && html`<span class="connected-tag"><${Icon} name="check" size="sm" />${t('Connected')}</span>`}
+      </div>
       <div class="an-ch-stats"><span>${money0(c.spend)}</span><span>$${c.cpa.toFixed(2)}</span><span class="good">${c.roas}×</span></div>
       <div class="bar"><i style=${`width:${Math.min(100, c.roas / 5 * 100)}%`}></i></div>
-    </div>`)}
+    </div>`; })}
   </div>`;
 }
+
+const CHANNEL_BRAND = { 'Meta Ads': 'metaads', 'Google Ads': 'googleads', 'TikTok Ads': 'tiktok', 'Instagram': 'instagram', 'Facebook': 'facebook' };
 
 function Campaigns({ rows }) {
   const max = Math.max(...rows.map((r) => r.spend));
@@ -53,7 +62,7 @@ function Campaigns({ rows }) {
     <div class="an-card-head"><b>${t('Campaigns')}</b><span class="hint">${rows.length}</span></div>
     ${rows.map((c) => html`<div class="an-camp" key=${c.name}>
       <div class="row" style="justify-content:space-between"><b>${c.name}</b><span class="an-roas">${c.roas}×</span></div>
-      <div class="hint">${c.channel}</div>
+      <div class="an-camp-channel"><${BrandLogo} brand=${CHANNEL_BRAND[c.channel] || ''} size=${14} />${c.channel}</div>
       <div class="an-camp-bar"><i style=${`width:${c.spend / max * 100}%`}></i></div>
       <div class="an-camp-foot"><span>${money0(c.spend)}</span><span>${c.purchases} ${t('purchases')}</span><span>${t('CPA')} $${c.cpa.toFixed(2)}</span></div>
     </div>`)}
