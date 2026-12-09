@@ -55,7 +55,7 @@ export function IntegrationsView() {
         if (popup.current && !popup.current.closed) popup.current.location.href = r.link;
         else popup.current = window.open(r.link, '_blank', 'noopener');
       } catch { window.open(r.link, '_blank', 'noopener'); }
-      setFlow({ name: app.name, brand: brandForToolkit(app.toolkit), status: 'wait', toolkit: app.toolkit });
+      setFlow({ name: app.name, brand: brandForToolkit(app.toolkit), status: 'wait', toolkit: app.toolkit, link: r.link });
       stopPolling();
       poll.current = setInterval(async () => {
         try {
@@ -73,7 +73,7 @@ export function IntegrationsView() {
     } finally { setBusy(''); }
   };
 
-  const reopen = () => window.open('https://backend.composio.dev', '_blank', 'noopener');
+  const reopen = () => window.open(flow?.link || 'https://backend.composio.dev', '_blank', 'noopener');
   const closeFlow = () => {
     stopPolling();
     if (flow?.status !== 'done') load(true);
