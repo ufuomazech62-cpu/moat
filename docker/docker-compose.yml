@@ -9,6 +9,8 @@ services:
     environment:
       - SECURE_COOKIES=1
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - COMPOSIO_API_KEY=${COMPOSIO_API_KEY:-}
+      - ADVYBE_COMPOSIO_API_KEY=${ADVYBE_COMPOSIO_API_KEY:-}
     volumes:
       - moat-data:/data
     expose: ["8787"]
