@@ -476,16 +476,16 @@ r.get('/api/analytics', async (req, res) => {
   const conn = await composio.connectedStatus().catch(() => []);
   const connected = Object.fromEntries(conn.map((c) => [c.toolkit, !!c.connected]));
   const channels = [
-    { id: 'metaads', name: 'Meta Ads', spend: 1340, cpa: 24.8, roas: 3.6, connected: !!connected.metaads },
-    { id: 'googleads', name: 'Google Ads', spend: 1120, cpa: 31.2, roas: 2.9, connected: !!connected.googleads },
-    { id: 'tiktok_ads', name: 'TikTok Ads', spend: 886, cpa: 26.4, roas: 3.1, connected: !!connected.tiktok_ads },
+    { id: 'metaads', name: 'Meta Ads', spend: 1640, cpa: 24.48, roas: 3.8, connected: !!connected.metaads },
+    { id: 'googleads', name: 'Google Ads', spend: 1220, cpa: 32.97, roas: 3.0, connected: !!connected.googleads },
+    { id: 'tiktok_ads', name: 'TikTok Ads', spend: 486, cpa: 25.58, roas: 2.1, connected: !!connected.tiktok_ads },
   ];
   const campaigns = [
-    { name: 'Summer linen Reel', channel: 'Meta Ads', spend: 620, purchases: 26, cpa: 23.85, roas: 4.1 },
-    { name: 'Prospecting', channel: 'Google Ads', spend: 540, purchases: 17, cpa: 31.76, roas: 2.7 },
-    { name: 'Brand search', channel: 'Google Ads', spend: 310, purchases: 14, cpa: 22.14, roas: 5.2 },
-    { name: 'Spark ads', channel: 'TikTok Ads', spend: 486, purchases: 18, cpa: 27.0, roas: 3.3 },
-    { name: 'Retargeting', channel: 'Meta Ads', spend: 390, purchases: 21, cpa: 18.57, roas: 4.8 },
+    { name: 'Summer linen Reel', channel: 'Meta Ads', spend: 1340, purchases: 52, cpa: 25.77, roas: 4.2 },
+    { name: 'Prospecting', channel: 'Google Ads', spend: 900, purchases: 22, cpa: 40.91, roas: 2.3 },
+    { name: 'Brand search', channel: 'Google Ads', spend: 320, purchases: 15, cpa: 21.33, roas: 5.0 },
+    { name: 'Spark ads', channel: 'TikTok Ads', spend: 486, purchases: 19, cpa: 25.58, roas: 2.1 },
+    { name: 'Retargeting', channel: 'Meta Ads', spend: 300, purchases: 15, cpa: 20.0, roas: 1.8 },
   ];
   const spend = channels.reduce((s, c) => s + c.spend, 0);
   const purchases = campaigns.reduce((s, c) => s + c.purchases, 0);
