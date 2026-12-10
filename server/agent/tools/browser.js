@@ -13,7 +13,7 @@ const tab = str('Optional tab id. Defaults to the tab you are viewing.');
 
 export function browserTools(ctx = {}) {
   const owner = ctx.topicId || 'main';
-  const run = (op) => async (input) => runAction(coreFor(owner), op, input || {}, owner);
+  const run = (name) => async (input) => runAction(coreFor(owner), String(name).replace(/^mini_browser_/, ''), input || {}, owner);
   const list = [
     {
       name: 'mini_browser_navigate',
