@@ -12,6 +12,31 @@ import { resolveUrl, normalizeInput } from './urls.js';
 const STATE_DEBOUNCE = 50;
 const VIEWER_IDLE_MS = 3 * 60_000;
 
+// A container restart can leave Chromium's SingletonLock files behind with no
+// live process holding them. Clear those stale locks before launching.
+function clearStaleProfileLocks(dir) {
+  try {
+    const names = ['SingletonLock', 'SingletonSocket', 'SingletonCookie'];
+    // If any chromium process still references this profile, do not touch it.
+    let alive = false;
+    try {
+      const procs = fs.readdirSync('/proc').filter((x) => /^\d+$/.test(x));
+      for (const pid of procs) {
+        try {
+          const cmd = fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8');
+          if (cmd.includes('chromium') && cmd.includes(dir)) { alive = true; break; }
+        } catch {}
+      }
+    } catch {}
+    if (alive) return false;
+    let removed = false;
+    for (const n of names) {
+      try { fs.unlinkSync(path.join(dir, n)); removed = true; } catch {}
+    }
+    return removed;
+  } catch { return false; }
+}
+
 let tabCounter = 0;
 function newTabId() { return `tab_${(++tabCounter).toString(36)}_${crypto.randomBytes(3).toString('hex')}`; }
 
@@ -50,6 +75,7 @@ export class BrowserCore {
       this.status = 'starting'; this.error = null; this.publishState();
       try {
         const dir = ensureDir(profileDir(this.key));
+        clearStaleProfileLocks(dir);
         const s = this.settings;
         const opts = {
           headless: s.headless,
