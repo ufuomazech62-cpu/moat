@@ -1,4 +1,6 @@
 FROM node:22-alpine
+# Chromium for the live Mini Browser (same browser the agent and user share).
+RUN apk add --no-cache chromium nss freetype harfbuzz ca-certificates ttf-dejavu
 WORKDIR /app
 ENV NODE_ENV=production PORT=8787 HOST=0.0.0.0 DATA_DIR=/data
 COPY package.json package-lock.json* ./

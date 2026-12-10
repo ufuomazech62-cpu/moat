@@ -8,6 +8,7 @@ import { sendEmail, emailConfigured } from '../../email.js';
 import { mcpTools } from '../../mcp.js';
 import { listSkills, getSkill } from '../../skills.js';
 import * as composio from '../../composio.js';
+import { browserTools } from './browser.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Tool registry. Each tool: { name, description, input_schema, category, run(input) }
@@ -365,7 +366,7 @@ function marketingTools() {
 }
 
 export function buildTools(ctx) {
-  return [...coreTools(ctx), ...systemTools(), ...marketingTools(), ...mcpTools()];
+  return [...coreTools(ctx), ...systemTools(), ...marketingTools(), ...browserTools(ctx), ...mcpTools()];
 }
 
 // Convert a tool's return value into tool_result content blocks.

@@ -13,6 +13,7 @@ import { startScheduler } from './scheduler.js';
 import { startTelegram } from './integrations/telegram.js';
 import { getState } from './agent/core.js';
 import { getSettings, activeProvider } from './config.js';
+import { handleBrowserMessage, startBrowserSystem } from './browser/ws.js';
 
 const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -68,8 +69,16 @@ server.on('upgrade', (req, socket, head) => {
 wssApp.on('connection', (ws) => {
   ws.isAlive = true;
   ws.on('pong', () => { ws.isAlive = true; });
+  ws.on('message', (raw) => {
+    try {
+      const msg = JSON.parse(raw.toString());
+      if (msg && typeof msg.type === 'string') handleBrowserMessage(ws, msg.type, msg.data || {});
+    } catch {}
+  });
   ws.send(JSON.stringify({ type: 'hello', data: { state: getState(), version: VERSION, provider: activeProvider() } }));
 });
+
+startBrowserSystem();
 bus.on('client', (evt) => {
   const msg = JSON.stringify(evt);
   for (const ws of wssApp.clients) if (ws.readyState === 1) ws.send(msg);

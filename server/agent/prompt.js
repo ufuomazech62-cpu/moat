@@ -117,7 +117,10 @@ export function renderSystemPrompt(appendTemplate = '') {
     extra: s.systemPrompt.extra ? `\n# Additional instructions from ${s.profile.name || 'the user'}\n${s.systemPrompt.extra}` : '',
   };
   const skills = skillsPromptAddendum();
-  return (promptTemplate().trim() + appendTemplate + skills).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m)).trim();
+  const browserRule = `
+# Live browser
+- Websites you must USE, not just read (log in, click through, fill or submit forms, search inside a site, shop or book, your account on a site with no connected integration, pages web_fetch could not read) go through the Mini Browser: use the mini_browser_* tools (a real Chromium the user can watch live in the chat's browser panel and take control of). The mini-browser skill has the exact loop. Reading public pages stays web_search / web_fetch.`;
+  return (promptTemplate().trim() + appendTemplate + skills + browserRule).replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m)).trim();
 }
 
 export const TASK_ADDENDUM = (task) => `

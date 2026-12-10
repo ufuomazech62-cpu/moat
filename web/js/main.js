@@ -14,6 +14,8 @@ import { MakeView, ArtifactViewer } from './components/Make.js';
 import { HomeView } from './components/Home.js';
 import { IntegrationsView } from './components/Integrations.js';
 import { AnalyticsView } from './components/Analytics.js';
+import { BrowserPanel } from './browser/Panel.js';
+import { getBrowser, useBrowser } from './browser/state.js';
 import { Drawer, Sidebar, Overview, ProfileSheet, VoiceMode } from './components/Panels.js';
 import { Settings } from './components/Settings.js';
 import { Login, Setup } from './components/Auth.js';
@@ -59,15 +61,32 @@ const orbClick = () => {
   setUI({ tab: needsCount(s) ? 'tasks' : 'chat', topicFilter: null });
 };
 
+/* Browser toggle — sits at the chat profile position, exactly like the original Moat. */
+function BrowserButton() {
+  const open = useStore((s) => s.ui.browser);
+  const view = useBrowser((b) => b.views?.main || {});
+  const status = view.status;
+  const browsing = !!(view.tabs || []).some((x) => x.busy);
+  const running = status === 'ready' || status === 'starting';
+  return html`<button class="circle-btn mb-browser-toggle" aria-label=${t("Show this chat's browser")} title=${browsing ? t('The agent is browsing') : running ? t("This chat's browser is on") : t("Show this chat's browser")} aria-expanded=${open} onClick=${() => setUI({ browser: !open })}>
+    <${Icon} name="globe" size="sm" />
+    ${running && html`<span class=${`mb-browser-dot ${browsing ? 'busy' : ''}`}></span>`}
+  </button>`;
+}
+
 /* ───────────── mobile ───────────── */
 function MobileApp() {
   const tab = useStore((s) => s.ui.tab);
   const p = useStore((s) => s.settings.profile);
+  const browserOpen = useStore((s) => s.ui.browser);
   return html`<div class="m-app">
     <header class="m-header">
       <button class="circle-btn" aria-label="Menu" onClick=${() => setUI({ drawer: true })}><${Icon} name="menu" size="sm" /></button>
       <${Orb} onClick=${orbClick} />
-      <button class="circle-btn" aria-label=${t('Profile')} onClick=${() => setUI({ profile: true })} style=${p.avatarColor ? `background:${p.avatarColor};color:#fff;border-color:transparent` : ''}>${(p.name || 'U').charAt(0).toUpperCase()}</button>
+      <div class="m-header-right">
+        <${BrowserButton} />
+        <button class="circle-btn" aria-label=${t('Profile')} onClick=${() => setUI({ profile: true })} style=${p.avatarColor ? `background:${p.avatarColor};color:#fff;border-color:transparent` : ''}>${(p.name || 'U').charAt(0).toUpperCase()}</button>
+      </div>
     </header>
     <main class="m-body">
       ${tab === 'home' && html`<div class="m-page scroll"><${HomeView} /></div>`}
@@ -81,6 +100,7 @@ function MobileApp() {
       ${tab === 'chat' && html`<${Suggestions} /><${Composer} />`}
       <${TabBar} />
     </div>
+    ${browserOpen && html`<div class="mb-mobile-overlay"><${BrowserPanel} /><button class="mb-close" aria-label=${t('Close')} onClick=${() => setUI({ browser: false })}><${Icon} name="x" /></button></div>`}
   </div>`;
 }
 
@@ -90,6 +110,7 @@ function DesktopApp() {
   const panel = useStore((s) => s.ui.panel);
   const viewer = useStore((s) => s.ui.viewer);
   const task = useStore((s) => s.ui.task);
+  const browserOpen = useStore((s) => s.ui.browser);
   const right = viewer && panel === 'artifact' ? html`<${ArtifactViewer} id=${viewer.id} asPanel />`
     : task && panel === 'task' ? html`<${TaskDetail} id=${task} asPanel />`
     : panel === 'overview' ? html`<${Overview} />` : null;
@@ -99,6 +120,7 @@ function DesktopApp() {
       <header class="d-head">
         <${Orb} onClick=${orbClick} />
         <div class="right">
+          <${BrowserButton} />
           <button class="icon-btn" title=${t('Overview')} aria-label=${t('Overview')} onClick=${() => setUI({ panel: panel === 'none' ? 'overview' : 'none', viewer: null, task: null })}><${Icon} name="panel" /></button>
         </div>
       </header>
@@ -111,6 +133,7 @@ function DesktopApp() {
       ${tab === 'make' && html`<div class="d-page scroll" style="padding-top:96px"><div style="max-width:1100px;margin:0 auto"><${MakeView} /></div></div>`}
     </main>
     ${right}
+    ${browserOpen && html`<div class="mb-desktop-pane"><${BrowserPanel} /><button class="mb-close" aria-label=${t('Close')} onClick=${() => setUI({ browser: false })}><${Icon} name="x" /></button></div>`}
   </div>`;
 }
 

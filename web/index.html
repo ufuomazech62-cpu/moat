@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/fonts/fonts.css?v=20261209c" />
   <link rel="stylesheet" href="/css/tokens.css?v=20261209c" />
   <link rel="stylesheet" href="/css/app.css?v=20261209c" />
+  <link rel="stylesheet" href="/css/browser.css?v=20261209c" />
   <script>
     // Apply the last theme before first paint (avoids a flash).
     try { var a = JSON.parse(localStorage.getItem('moat:appearance') || '{}'); var th = a.theme === 'system' || !a.theme ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'classic-dark' : 'classic') : a.theme; document.documentElement.dataset.theme = th; if (a.lang === 'ar') { document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar'; } } catch (e) {}

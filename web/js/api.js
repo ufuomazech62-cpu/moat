@@ -1,4 +1,5 @@
 import { store, set, setUI, mutate, upsert, toast } from './store.js';
+import { setBrowserSender, emitBrowserEvent } from './browser/socket.js';
 
 // REST + WebSocket client. In the static preview build a mock transport
 // (mock.js) replaces the network so the whole UI runs without a server.
@@ -23,8 +24,8 @@ const http = {
     let ws, retry = 800, closed = false;
     const open = () => {
       ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
-      ws.onopen = () => { retry = 800; set({ online: true }); };
-      ws.onmessage = (e) => { try { onEvent(JSON.parse(e.data)); } catch {} };
+      ws.onopen = () => { retry = 800; set({ online: true }); setBrowserSender((type, data) => { try { ws.send(JSON.stringify({ type, data })); } catch {} }); };
+      ws.onmessage = (e) => { try { const msg = JSON.parse(e.data); if (typeof msg.type === 'string' && msg.type.startsWith('mini_browser_')) { emitBrowserEvent(msg.type, msg.data || {}); } onEvent(msg); } catch {} };
       ws.onclose = () => {
         if (closed) return;
         set({ online: false });
